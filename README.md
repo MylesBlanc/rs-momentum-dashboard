@@ -36,7 +36,7 @@ See [STRATEGY.md](STRATEGY.md) for the full formal rule sheet.
 | Holdings               | Top 8                          |
 | Max per sector         | 3                              |
 | Rebalance              | Every 5 trading days           |
-| Exit (rank)            | Fall out of top 12             |
+| Exit Rank              | Fall out of top 12             |
 | Time stop              | 6 weeks max                    |
 | Macro filter           | No new longs in risk-off       |
 | Weighting              | Equal weight                   |
@@ -44,10 +44,17 @@ See [STRATEGY.md](STRATEGY.md) for the full formal rule sheet.
 
 ---
 
+## Daily Workflow
+
+Use the [Daily Checklist](DAILY_CHECKLIST.md) every morning to review regime, shortlist, and risk.
+
+---
+
 ## Repository Structure
 
 - `index.html` – Interactive dashboard (static mock + rules)
 - `STRATEGY.md` – Formal locked rule set
+- `DAILY_CHECKLIST.md` – Morning checklist template
 - `README.md` – This file
 
 ---
