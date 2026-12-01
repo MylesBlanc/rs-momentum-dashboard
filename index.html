@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RS Momentum Dashboard – v1</title>
+  <title>RS Momentum Dashboard – v1 (Live)</title>
   <style>
     :root {
       --bg: #0f1419;
@@ -54,6 +54,7 @@
       gap: 1.5rem;
       font-size: 0.85rem;
       color: var(--muted);
+      flex-wrap: wrap;
     }
     .status-bar span strong { color: var(--text); }
     main {
@@ -76,7 +77,7 @@
       overflow: hidden;
     }
     .card-header {
-      padding: 0.9rem 1.25rem;
+      padding: 0. 0.9rem 1.25rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -139,9 +140,7 @@
       border-radius: 8px;
       font-size: 0.875rem;
     }
-    .regime-value {
-      font-weight: 600;
-    }
+    .regime-value { font-weight: 600; }
     .regime-on { color: var(--green); }
     .regime-off { color: var(--red); }
     .regime-neutral { color: var(--yellow); }
@@ -169,14 +168,6 @@
       font-size: 0.85rem;
       color: #fbbf24;
     }
-    .section-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-      font-weight: 600;
-    }
     footer {
       text-align: center;
       padding: 2rem;
@@ -185,34 +176,64 @@
       border-top: 1px solid var(--border);
       margin-top: 2rem;
     }
-    .mock-banner {
-      background: rgba(249, 115, 22, 0.12);
-      border: 1px solid rgba(249, 115, 22, 0.3);
-      color: #fb923c;
+    .status-banner {
       padding: 0.6rem 1rem;
       border-radius: 8px;
       font-size: 0.8rem;
       margin-bottom: 1.25rem;
       text-align: center;
     }
+    .status-live {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+    }
+    .status-loading {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+    }
+    .status-error {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+    .loading-row td {
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem;
+    }
+    button.refresh-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button.refresh-btn:hover { opacity: 0.9; }
+    button.refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   </style>
 </head>
 <body>
   <header>
     <div style="display:flex;align-items:center;gap:0.75rem;">
       <h1>RS Momentum Dashboard</h1>
-      <span class="badge">v1 LOCKED</span>
+      <span class="badge">v1 LIVE</span>
     </div>
     <div class="status-bar">
-      <span>Regime: <strong class="regime-on" id="regime-status">Risk-On</strong></span>
-      <span>Rebalance: <strong>Every 5 days</strong></span>
-      <span>Holdings: <strong>Top 8</strong></span>
+      <span>Regime: <strong class="regime-on" id="regime-status">—</strong></span>
+      <span>Last update: <strong id="last-update">—</strong></span>
+      <span>Holdings target: <strong>Top 8</strong></span>
+      <button class="refresh-btn" id="refresh-btn" onclick="loadLiveData()">Refresh</button>
     </div>
   </header>
 
   <main>
-    <div class="mock-banner">
-      Demo mode — sample data only. Connect your live feed / ranking engine to replace the mock shortlist.
+    <div id="status-banner" class="status-banner status-loading">
+      Loading live data from Yahoo Finance…
     </div>
 
     <div class="grid">
@@ -220,7 +241,7 @@
       <div class="card">
         <div class="card-header">
           <h2>Weekly RS Shortlist (Research Ranked)</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">10-day RS · Filters applied</span>
+          <span style="font-size:0.8rem;color:var(--muted);">10-day RS · Live Yahoo data</span>
         </div>
         <div class="card-body" style="padding:0;">
           <table>
@@ -237,7 +258,7 @@
               </tr>
             </thead>
             <tbody id="shortlist-body">
-              <!-- Filled by JS -->
+              <tr class="loading-row"><td colspan="8">Fetching data…</td></tr>
             </tbody>
           </table>
         </div>
@@ -245,7 +266,6 @@
 
       <!-- Sidebar -->
       <div style="display:flex;flex-direction:column;gap:1.5rem;">
-        <!-- Regime -->
         <div class="card">
           <div class="card-header">
             <h2>Macro Regime</h2>
@@ -254,25 +274,24 @@
             <div class="regime-box">
               <div class="regime-item">
                 <span>Equity Risk</span>
-                <span class="regime-value regime-on">Risk-On</span>
+                <span class="regime-value regime-neutral" id="reg-equity">—</span>
               </div>
               <div class="regime-item">
-                <span>Rates</span>
-                <span class="regime-value regime-neutral">Neutral</span>
+                <span>Rates (proxy)</span>
+                <span class="regime-value regime-neutral" id="reg-rates">—</span>
               </div>
               <div class="regime-item">
-                <span>USD</span>
-                <span class="regime-value regime-neutral">Neutral</span>
+                <span>USD (proxy)</span>
+                <span class="regime-value regime-neutral" id="reg-usd">—</span>
               </div>
               <div class="regime-item">
                 <span>Overall</span>
-                <span class="regime-value regime-on">ALLOW LONGS</span>
+                <span class="regime-value regime-neutral" id="reg-overall">—</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Locked Params -->
         <div class="card">
           <div class="card-header">
             <h2>Locked Parameters</h2>
@@ -294,54 +313,269 @@
     </div>
 
     <div class="note">
-      <strong>Research list only.</strong> Do not treat the top ranks as automatic buy signals.  
-      Always apply the full rule set (filters + regime + risk limits) and your own risk management before any live capital.
+      <strong>Research list only.</strong> Do not treat the top ranks as automatic buy signals.<br>
+      Data from Yahoo Finance (unofficial endpoints). Delayed / may fail due to CORS or rate limits. Always apply full rules + your own risk management.
     </div>
   </main>
 
   <footer>
-    RS Momentum Dashboard v1 · Parameters locked 2026-11-17 · Not financial advice
+    RS Momentum Dashboard v1 · Live Yahoo data · Parameters locked 2026-11-17 · Not financial advice
   </footer>
 
   <script>
-    // Sample / mock data – replace with live ranking engine output
-    const sampleData = [
-      { rank: 1, ticker: "NVDA", name: "NVIDIA", sector: "Tech", rs: 8.4, trend: "Up", vol: 1.8, pass: true },
-      { rank: 2, ticker: "AVGO", name: "Broadcom", sector: "Tech", rs: 6.9, trend: "Up", vol: 1.4, pass: true },
-      { rank: 3, ticker: "0700.HK", name: "Tencent", sector: "Comm", rs: 5.7, trend: "Up", vol: 1.3, pass: true },
-      { rank: 4, ticker: "META", name: "Meta Platforms", sector: "Comm", rs: 5.1, trend: "Up", vol: 1.1, pass: true },
-      { rank: 5, ticker: "1211.HK", name: "BYD", sector: "Auto", rs: 4.8, trend: "Up", vol: 1.6, pass: true },
-      { rank: 6, ticker: "LLY", name: "Eli Lilly", sector: "Health", rs: 4.2, trend: "Up", vol: 0.9, pass: false },
-      { rank: 7, ticker: "TSLA", name: "Tesla", sector: "Auto", rs: 3.9, trend: "Flat", vol: 1.9, pass: false },
-      { rank: 8, ticker: "D05.SI", name: "DBS", sector: "Financials", rs: 3.5, trend: "Up", vol: 1.2, pass: true },
-      { rank: 9, ticker: "AAPL", name: "Apple", sector: "Tech", rs: 3.1, trend: "Up", vol: 0.8, pass: false },
-      { rank: 10, ticker: "0388.HK", name: "HKEX", sector: "Financials", rs: 2.8, trend: "Up", vol: 1.1, pass: true },
-      { rank: 11, ticker: "MSFT", name: "Microsoft", sector: "Tech", rs: 2.4, trend: "Up", vol: 0.95, pass: false },
-      { rank: 12, ticker: "0992.HK", name: "Lenovo", sector: "Tech", rs: 2.1, trend: "Down", vol: 1.5, pass: false },
+    // Universe – liquid names with linked index
+    const UNIVERSE = [
+      // US
+      { ticker: "NVDA", name: "NVIDIA", sector: "Tech", index: "^GSPC" },
+      { ticker: "AAPL", name: "Apple", sector: "Tech", index: "^GSPC" },
+      { ticker: "MSFT", name: "Microsoft", sector: "Tech", index: "^GSPC" },
+      { ticker: "META", name: "Meta Platforms", sector: "Comm", index: "^GSPC" },
+      { ticker: "AVGO", name: "Broadcom", sector: "Tech", index: "^GSPC" },
+      { ticker: "TSLA", name: "Tesla", sector: "Auto", index: "^GSPC" },
+      { ticker: "LLY", name: "Eli Lilly", sector: "Health", index: "^GSPC" },
+      { ticker: "JPM", name: "JPMorgan", sector: "Financials", index: "^GSPC" },
+      { ticker: "V", name: "Visa", sector: "Financials", index: "^GSPC" },
+      { ticker: "UNH", name: "UnitedHealth", sector: "Health", index: "^GSPC" },
+      // Hong Kong
+      { ticker: "0700.HK", name: "Tencent", sector: "Comm", index: "^HSI" },
+      { ticker: "1211.HK", name: "BYD", sector: "Auto", index: "^HSI" },
+      { ticker: "0388.HK", name: "HKEX", sector: "Financials", index: "^HSI" },
+      { ticker: "0992.HK", name: "Lenovo", sector: "Tech", index: "^HSI" },
+      { ticker: "1810.HK", name: "Xiaomi", sector: "Tech", index: "^HSI" },
+      { ticker: "3690.HK", name: "Meituan", sector: "Comm", index: "^HSI" },
+      // Singapore
+      { ticker: "D05.SI", name: "DBS", sector: "Financials", index: "^STI" },
+      { ticker: "O39.SI", name: "OCBC", sector: "Financials", index: "^STI" },
+      { ticker: "U11.SI", name: "UOB", sector: "Financials", index: "^STI" },
     ];
 
-    const tbody = document.getElementById('shortlist-body');
-    sampleData.forEach(row => {
-      const tr = document.createElement('tr');
-      const rsClass = row.rs >= 0 ? 'positive' : 'negative';
-      const trendClass = row.trend === 'Up' ? 'positive' : (row.trend === 'Down' ? 'negative' : '');
-      const volClass = row.vol > 1 ? 'positive' : 'negative';
-      const statusTag = row.pass
-        ? '<span class="tag tag-pass">Eligible</span>'
-        : '<span class="tag tag-fail">Filtered</span>';
+    const INDICES = ["^GSPC", "^HSI", "^STI", "DX-Y.NYB", "^TNX"]; // USD index & 10Y yield as proxies
 
-      tr.innerHTML = `
-        <td class="rank">${row.rank}</td>
-        <td><strong>${row.ticker}</strong></td>
-        <td>${row.name}</td>
-        <td><span class="tag tag-sector">${row.sector}</span></td>
-        <td class="${rsClass}">${row.rs > 0 ? '+' : ''}${row.rs.toFixed(1)}%</td>
-        <td class="${trendClass}">${row.trend}</td>
-        <td class="${volClass}">${row.vol.toFixed(1)}x</td>
-        <td>${statusTag}</td>
-      `;
-      tbody.appendChild(tr);
-    });
+    async function fetchChart(symbol) {
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=2mo&includePrePost=false`;
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${symbol}`);
+      const json = await res.json();
+      const result = json.chart?.result?.[0];
+      if (!result) throw new Error(`No data for ${symbol}`);
+      const timestamps = result.timestamp || [];
+      const quote = result.indicators?.quote?.[0] || {};
+      const closes = quote.close || [];
+      const volumes = quote.volume || [];
+      // Build clean series (skip nulls)
+      const series = [];
+      for (let i = 0; i < timestamps.length; i++) {
+        if (closes[i] != null && !isNaN(closes[i])) {
+          series.push({
+            t: timestamps[i],
+            close: closes[i],
+            volume: volumes[i] || 0
+          });
+        }
+      }
+      return series;
+    }
+
+    function calcReturn(series, days) {
+      if (series.length < days + 1) return null;
+      const end = series[series.length - 1].close;
+      const start = series[series.length - 1 - days].close;
+      return ((end / start) - 1) * 100;
+    }
+
+    function calcTrend(series, days = 5) {
+      if (series.length < days + 1) return "—";
+      const end = series[series.length - 1].close;
+      const start = series[series.length - 1 - days].close;
+      const chg = (end / start) - 1;
+      if (chg > 0.005) return "Up";
+      if (chg < -0.005) return "Down";
+      return "Flat";
+    }
+
+    function calcVolRatio(series, lookback = 20) {
+      if (series.length < lookback + 1) return null;
+      const recentVol = series[series.length - 1].volume;
+      let sum = 0;
+      for (let i = series.length - 1 - lookback; i < series.length - 1; i++) {
+        sum += series[i].volume;
+      }
+      const avg = sum / lookback;
+      return avg > 0 ? recentVol / avg : null;
+    }
+
+    function setStatus(type, msg) {
+      const el = document.getElementById("status-banner");
+      el.className = "status-banner status-" + type;
+      el.textContent = msg;
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById("shortlist-body");
+      tbody.innerHTML = "";
+      if (!rows.length) {
+        tbody.innerHTML = `<tr class="loading-row"><td colspan="8">No data available</td></tr>`;
+        return;
+      }
+      rows.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        const rsClass = row.rs >= 0 ? "positive" : "negative";
+        const trendClass = row.trend === "Up" ? "positive" : (row.trend === "Down" ? "negative" : "");
+        const volClass = row.vol != null && row.vol > 1 ? "positive" : "negative";
+        const statusTag = row.pass
+          ? '<span class="tag tag-pass">Eligible</span>'
+          : '<span class="tag tag-fail">Filtered</span>';
+
+        tr.innerHTML = `
+          <td class="rank">${idx + 1}</td>
+          <td><strong>${row.ticker}</strong></td>
+          <td>${row.name}</td>
+          <td><span class="tag tag-sector">${row.sector}</span></td>
+          <td class="${rsClass}">${row.rs != null ? (row.rs > 0 ? "+" : "") + row.rs.toFixed(1) + "%" : "—"}</td>
+          <td class="${trendClass}">${row.trend}</td>
+          <td class="${volClass}">${row.vol != null ? row.vol.toFixed(1) + "x" : "—"}</td>
+          <td>${statusTag}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateRegime(indexData) {
+      // Simple proxies
+      const spx = indexData["^GSPC"];
+      const usd = indexData["DX-Y.NYB"];
+      const tnx = indexData["^TNX"];
+
+      let equity = "Neutral";
+      let equityClass = "regime-neutral";
+      if (spx) {
+        const r5 = calcReturn(spx, 5);
+        if (r5 != null) {
+          if (r5 > 1.5) { equity = "Risk-On"; equityClass = "regime-on"; }
+          else if (r5 < -1.5) { equity = "Risk-Off"; equityClass = "regime-off"; }
+        }
+      }
+
+      let rates = "Neutral";
+      let ratesClass = "regime-neutral";
+      // Higher yield = tighter financial conditions (simple)
+      if (tnx && tnx.length > 5) {
+        const chg = tnx[tnx.length-1].close - tnx[tnx.length-6].close;
+        if (chg > 0.15) { rates = "Tightening"; ratesClass = "regime-off"; }
+        else if (chg < -0.15) { rates = "Easing"; ratesClass = "regime-on"; }
+      }
+
+      let usdReg = "Neutral";
+      let usdClass = "regime-neutral";
+      if (usd) {
+        const r5 = calcReturn(usd, 5);
+        if (r5 != null) {
+          if (r5 > 0.8) { usdReg = "Strong"; usdClass = "regime-off"; }
+          else if (r5 < -0.8) { usdReg = "Weak"; usdClass = "regime-on"; }
+        }
+      }
+
+      // Overall
+      let overall = "NEUTRAL";
+      let overallClass = "regime-neutral";
+      if (equity === "Risk-On" && rates !== "Tightening" && usdReg !== "Strong") {
+        overall = "ALLOW LONGS";
+        overallClass = "regime-on";
+      } else if (equity === "Risk-Off" || rates === "Tightening") {
+        overall = "CAUTION / NO NEW";
+        overallClass = "regime-off";
+      }
+
+      document.getElementById("reg-equity").textContent = equity;
+      document.getElementById("reg-equity").className = "regime-value " + equityClass;
+      document.getElementById("reg-rates").textContent = rates;
+      document.getElementById("reg-rates").className = "regime-value " + ratesClass;
+      document.getElementById("reg-usd").textContent = usdReg;
+      document.getElementById("reg-usd").className = "regime-value " + usdClass;
+      document.getElementById("reg-overall").textContent = overall;
+      document.getElementById("reg-overall").className = "regime-value " + overallClass;
+      document.getElementById("regime-status").textContent = overall === "ALLOW LONGS" ? "Risk-On" : (overall.includes("CAUTION") ? "Risk-Off" : "Neutral");
+      document.getElementById("regime-status").className = overallClass;
+    }
+
+    async function loadLiveData() {
+      const btn = document.getElementById("refresh-btn");
+      btn.disabled = true;
+      setStatus("loading", "Loading live data from Yahoo Finance…");
+      document.getElementById("shortlist-body").innerHTML = `<tr class="loading-row"><td colspan="8">Fetching data…</td></tr>`;
+
+      try {
+        // Collect unique symbols
+        const symbols = new Set(INDICES);
+        UNIVERSE.forEach(u => {
+          symbols.add(u.ticker);
+          symbols.add(u.index);
+        });
+
+        const data = {};
+        const promises = Array.from(symbols).map(async (sym) => {
+          try {
+            data[sym] = await fetchChart(sym);
+          } catch (e) {
+            console.warn("Failed", sym, e);
+            data[sym] = null;
+          }
+        });
+
+        await Promise.all(promises);
+
+        // Build rows
+        const rows = [];
+        for (const u of UNIVERSE) {
+          const stockSeries = data[u.ticker];
+          const indexSeries = data[u.index];
+          if (!stockSeries || stockSeries.length < 15 || !indexSeries || indexSeries.length < 15) {
+            continue;
+          }
+
+          const stockRet10 = calcReturn(stockSeries, 10);
+          const indexRet10 = calcReturn(indexSeries, 10);
+          if (stockRet10 == null || indexRet10 == null) continue;
+
+          const rs = stockRet10 - indexRet10;
+          const trend = calcTrend(stockSeries, 5);
+          const vol = calcVolRatio(stockSeries, 20);
+
+          const pass = (trend === "Up" || trend === "Flat") && (vol == null || vol > 1.0);
+
+          rows.push({
+            ticker: u.ticker,
+            name: u.name,
+            sector: u.sector,
+            rs,
+            trend,
+            vol,
+            pass
+          });
+        }
+
+        // Sort by RS descending
+        rows.sort((a, b) => b.rs - a.rs);
+
+        renderTable(rows);
+        updateRegime(data);
+
+        const now = new Date();
+        document.getElementById("last-update").textContent = now.toLocaleString("en-HK", { timeZone: "Asia/Hong_Kong" });
+        setStatus("live", `Live data loaded · ${rows.length} names ranked · Yahoo Finance`);
+      } catch (err) {
+        console.error(err);
+        setStatus("error", "Failed to load live data. Yahoo may be blocking or rate-limiting. Try Refresh later.");
+        document.getElementById("shortlist-body").innerHTML = `<tr class="loading-row"><td colspan="8">Error loading data</td></tr>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Auto-load on page open
+    loadLiveData();
   </script>
 </body>
 </html>
