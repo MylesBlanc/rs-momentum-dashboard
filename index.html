@@ -3,209 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RS Momentum Dashboard – Russell 2000</title>
+  <title>RS Momentum Dashboard – Core Futures</title>
   <style>
     :root {
-      --bg: #0f1419;
-      --card: #1a2332;
-      --border: #2d3a4f;
-      --text: #e7ecf3;
-      --muted: #8b9cb3;
-      --accent: #3b82f6;
-      --green: #22c55e;
-      --red: #ef4444;
-      --yellow: #eab308;
+      --bg: #0f1419; --card: #1a2332; --border: #2d3a4f; --text: #e7ecf3;
+      --muted: #8b9cb3; --accent: #3b82f6; --green: #22c55e; --red: #ef4444; --yellow: #eab308;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-    header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 1.25rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    header h1 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
-    header .badge {
-      background: var(--accent);
-      color: white;
-      font-size: 0.7rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .status-bar {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .status-bar span strong { color: var(--text); }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    header { background: linear-gradient(135deg, #1e293b, #0f172a); border-bottom: 1px solid var(--border); padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    header h1 { font-size: 1.35rem; font-weight: 600; }
+    header .badge { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; }
+    .status-bar { display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; align-items: center; }
+    .status-bar strong { color: var(--text); }
     main { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 1.5rem;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; }
     @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .card-header {
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .card-header { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .card-header h2 { font-size: 0.95rem; font-weight: 600; }
     .card-body { padding: 1.25rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-    th {
-      text-align: left;
-      color: var(--muted);
-      font-weight: 500;
-      padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    td {
-      padding: 0.65rem 0.75rem;
-      border-bottom: 1px solid rgba(45, 58, 79, 0.5);
-    }
+    th { text-align: left; color: var(--muted); font-weight: 500; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td { padding: 0.65rem 0.75rem; border-bottom: 1px solid rgba(45,58,79,0.5); }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(59, 130, 246, 0.06); }
+    tr:hover td { background: rgba(59,130,246,0.06); }
     .rank { font-weight: 600; color: var(--accent); width: 2rem; }
-    .positive { color: var(--green); }
-    .negative { color: var(--red); }
-    .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-      font-weight: 500;
-    }
-    .tag-pass { background: rgba(34, 197, 94, 0.15); color: var(--green); }
-    .tag-fail { background: rgba(239, 68, 68, 0.15); color: var(--red); }
-    .tag-sector { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+    .positive { color: var(--green); } .negative { color: var(--red); }
+    .tag { display: inline-block; font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 500; }
+    .tag-pass { background: rgba(34,197,94,0.15); color: var(--green); }
+    .tag-fail { background: rgba(239,68,68,0.15); color: var(--red); }
+    .tag-sector { background: rgba(59,130,246,0.12); color: #60a5fa; }
     .regime-box { display: flex; flex-direction: column; gap: 0.75rem; }
-    .regime-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.6rem 0.9rem;
-      background: rgba(0,0,0,0.2);
-      border-radius: 8px;
-      font-size: 0.875rem;
-    }
+    .regime-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.9rem; background: rgba(0,0,0,0.2); border-radius: 8px; font-size: 0.875rem; }
     .regime-value { font-weight: 600; }
-    .regime-on { color: var(--green); }
-    .regime-off { color: var(--red); }
-    .regime-neutral { color: var(--yellow); }
+    .regime-on { color: var(--green); } .regime-off { color: var(--red); } .regime-neutral { color: var(--yellow); }
     .params-list { list-style: none; font-size: 0.875rem; }
-    .params-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.45rem 0;
-      border-bottom: 1px solid rgba(45, 58, 79, 0.4);
-    }
+    .params-list li { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid rgba(45,58,79,0.4); }
     .params-list li:last-child { border-bottom: none; }
     .params-list span:last-child { font-weight: 500; color: var(--text); }
-    .note {
-      margin-top: 1.5rem;
-      padding: 1rem 1.25rem;
-      background: rgba(234, 179, 8, 0.08);
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: #fbbf24;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border);
-      margin-top: 2rem;
-    }
-    .status-banner {
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      margin-bottom: 1.25rem;
-      text-align: center;
-    }
-    .status-live { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; }
-    .status-loading { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; }
-    .status-error { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; }
+    .note { margin-top: 1.5rem; padding: 1rem 1.25rem; background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.25); border-radius: 8px; font-size: 0.85rem; color: #fbbf24; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    .status-banner { padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.8rem; margin-bottom: 1.25rem; text-align: center; }
+    .status-live { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: #4ade80; }
+    .status-loading { background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3); color: #60a5fa; }
+    .status-error { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
     .loading-row td { text-align: center; color: var(--muted); padding: 2rem; }
-    button.refresh-btn {
-      background: var(--accent);
-      color: white;
-      border: none;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-weight: 500;
-    }
-    button.refresh-btn:hover { opacity: 0.9; }
-    button.refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.refresh-btn { background: var(--accent); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 500; }
+    button.refresh-btn:hover { opacity: 0.9; } button.refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   </style>
 </head>
 <body>
   <header>
     <div style="display:flex;align-items:center;gap:0.75rem;">
       <h1>RS Momentum Dashboard</h1>
-      <span class="badge">RUT TOP</span>
+      <span class="badge">CORE FUTURES</span>
     </div>
     <div class="status-bar">
       <span>Regime: <strong id="regime-status">—</strong></span>
       <span>Last update: <strong id="last-update">—</strong></span>
-      <span>Universe: <strong>Russell 2000</strong></span>
+      <span>Universe: <strong>SPX + HSI + STI</strong></span>
       <button class="refresh-btn" id="refresh-btn" onclick="loadLiveData()">Refresh</button>
     </div>
   </header>
 
   <main>
-    <div id="status-banner" class="status-banner status-loading">
-      Loading Russell 2000 names from Yahoo Finance…
-    </div>
+    <div id="status-banner" class="status-banner status-loading">Loading Core Futures universe from Yahoo Finance…</div>
 
     <div class="grid">
       <div class="card">
         <div class="card-header">
           <h2>Weekly RS Shortlist (Research Ranked)</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">10-day RS vs ^RUT</span>
+          <span style="font-size:0.8rem;color:var(--muted);">10-day RS vs linked index</span>
         </div>
         <div class="card-body" style="padding:0;">
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Ticker</th>
-                <th>Name</th>
-                <th>Sector</th>
-                <th>10D RS</th>
-                <th>5D Trend</th>
-                <th>Vol vs Avg</th>
-                <th>Status</th>
+                <th>#</th><th>Ticker</th><th>Name</th><th>Sector</th><th>10D RS</th><th>5D Trend</th><th>Vol vs Avg</th><th>Status</th>
               </tr>
             </thead>
             <tbody id="shortlist-body">
@@ -227,7 +102,6 @@
             </div>
           </div>
         </div>
-
         <div class="card">
           <div class="card-header"><h2>Locked Parameters</h2></div>
           <div class="card-body">
@@ -247,104 +121,169 @@
     </div>
 
     <div class="note">
-      <strong>Research list only.</strong> Top Russell 2000 names (IWM-weighted proxy). Yahoo Finance data can be blocked by browser CORS when served from GitHub Pages — try Refresh or open the page locally if the list stays empty.
+      <strong>Research list only.</strong> Core Futures universe (top liquid SPX / HSI / STI). Yahoo data is often blocked by browser CORS on GitHub Pages. If the list stays empty, download the HTML and open it locally, or try Refresh.
     </div>
   </main>
 
-  <footer>
-    RS Momentum Dashboard · Russell 2000 focus · Not financial advice
-  </footer>
+  <footer>RS Momentum Dashboard · Core Futures universe · Not financial advice</footer>
 
   <script>
-    // Top Russell 2000 names (from recent IWM holdings – liquid / higher weight)
+    // Core Futures universe: top liquid SPX + HSI + STI
     const UNIVERSE = [
-      { ticker: "GKOS", name: "Glaukos", sector: "Health" },
-      { ticker: "FROG", name: "JFrog", sector: "Tech" },
-      { ticker: "BTSG", name: "BrightSpring Health", sector: "Health" },
-      { ticker: "KYMR", name: "Kymera Therapeutics", sector: "Health" },
-      { ticker: "TGTX", name: "TG Therapeutics", sector: "Health" },
-      { ticker: "UMBF", name: "UMB Financial", sector: "Financials" },
-      { ticker: "RHP", name: "Ryman Hospitality", sector: "REIT" },
-      { ticker: "CTRE", name: "CareTrust REIT", sector: "REIT" },
-      { ticker: "HQY", name: "HealthEquity", sector: "Health" },
-      { ticker: "JXN", name: "Jackson Financial", sector: "Financials" },
-      { ticker: "EAT", name: "Brinker International", sector: "Consumer" },
-      { ticker: "VSAT", name: "Viasat", sector: "Tech" },
-      { ticker: "PCVX", name: "Vaxcyte", sector: "Health" },
-      { ticker: "ONB", name: "Old National Bancorp", sector: "Financials" },
-      { ticker: "KRYS", name: "Krystal Biotech", sector: "Health" },
-      { ticker: "ALKS", name: "Alkermes", sector: "Health" },
-      { ticker: "SLAB", name: "Silicon Laboratories", sector: "Tech" },
-      { ticker: "ZETA", name: "Zeta Global", sector: "Tech" },
-      { ticker: "PTGX", name: "Protagonist Therapeutics", sector: "Health" },
-      { ticker: "OSCR", name: "Oscar Health", sector: "Health" },
-      { ticker: "FCFS", name: "FirstCash", sector: "Financials" },
-      { ticker: "LTH", name: "Life Time Group", sector: "Consumer" },
-      { ticker: "IDCC", name: "InterDigital", sector: "Tech" },
-      { ticker: "SM", name: "SM Energy", sector: "Energy" },
-      { ticker: "TWST", name: "Twist Bioscience", sector: "Health" },
-      { ticker: "COMP", name: "Compass", sector: "Tech" },
-      { ticker: "FLS", name: "Flowserve", sector: "Industrials" },
-      { ticker: "GTLS", name: "Chart Industries", sector: "Industrials" },
-      { ticker: "AAON", name: "AAON", sector: "Industrials" },
-      { ticker: "FIX", name: "Comfort Systems", sector: "Industrials" },
-      { ticker: "RMBS", name: "Rambus", sector: "Tech" },
-      { ticker: "WSC", name: "WillScot", sector: "Industrials" },
-      { ticker: "SITC", name: "SITE Centers", sector: "REIT" },
-      { ticker: "LNTH", name: "Lantheus", sector: "Health" },
-      { ticker: "BPMC", name: "Blueprint Medicines", sector: "Health" },
-      { ticker: "IRT", name: "Independence Realty", sector: "REIT" },
-      { ticker: "ACA", name: "Arcosa", sector: "Industrials" },
-      { ticker: "STRL", name: "Sterling Infrastructure", sector: "Industrials" },
-      { ticker: "MOD", name: "Modine Manufacturing", sector: "Industrials" },
-      { ticker: "UFPI", name: "UFP Industries", sector: "Industrials" }
+      // === S&P 500 (top liquid) ===
+      { ticker: "AAPL", name: "Apple", sector: "Tech", index: "^GSPC" },
+      { ticker: "MSFT", name: "Microsoft", sector: "Tech", index: "^GSPC" },
+      { ticker: "NVDA", name: "NVIDIA", sector: "Tech", index: "^GSPC" },
+      { ticker: "AMZN", name: "Amazon", sector: "Consumer", index: "^GSPC" },
+      { ticker: "GOOGL", name: "Alphabet", sector: "Comm", index: "^GSPC" },
+      { ticker: "META", name: "Meta Platforms", sector: "Comm", index: "^GSPC" },
+      { ticker: "AVGO", name: "Broadcom", sector: "Tech", index: "^GSPC" },
+      { ticker: "TSLA", name: "Tesla", sector: "Auto", index: "^GSPC" },
+      { ticker: "BRK-B", name: "Berkshire Hathaway", sector: "Financials", index: "^GSPC" },
+      { ticker: "JPM", name: "JPMorgan", sector: "Financials", index: "^GSPC" },
+      { ticker: "LLY", name: "Eli Lilly", sector: "Health", index: "^GSPC" },
+      { ticker: "V", name: "Visa", sector: "Financials", index: "^GSPC" },
+      { ticker: "UNH", name: "UnitedHealth", sector: "Health", index: "^GSPC" },
+      { ticker: "XOM", name: "Exxon Mobil", sector: "Energy", index: "^GSPC" },
+      { ticker: "MA", name: "Mastercard", sector: "Financials", index: "^GSPC" },
+      { ticker: "COST", name: "Costco", sector: "Consumer", index: "^GSPC" },
+      { ticker: "PG", name: "Procter & Gamble", sector: "Consumer", index: "^GSPC" },
+      { ticker: "JNJ", name: "Johnson & Johnson", sector: "Health", index: "^GSPC" },
+      { ticker: "HD", name: "Home Depot", sector: "Consumer", index: "^GSPC" },
+      { ticker: "ABBV", name: "AbbVie", sector: "Health", index: "^GSPC" },
+      { ticker: "MRK", name: "Merck", sector: "Health", index: "^GSPC" },
+      { ticker: "CVX", name: "Chevron", sector: "Energy", index: "^GSPC" },
+      { ticker: "WMT", name: "Walmart", sector: "Consumer", index: "^GSPC" },
+      { ticker: "BAC", name: "Bank of America", sector: "Financials", index: "^GSPC" },
+      { ticker: "CRM", name: "Salesforce", sector: "Tech", index: "^GSPC" },
+      { ticker: "AMD", name: "AMD", sector: "Tech", index: "^GSPC" },
+      { ticker: "NFLX", name: "Netflix", sector: "Comm", index: "^GSPC" },
+      { ticker: "KO", name: "Coca-Cola", sector: "Consumer", index: "^GSPC" },
+      { ticker: "PEP", name: "PepsiCo", sector: "Consumer", index: "^GSPC" },
+      { ticker: "TMO", name: "Thermo Fisher", sector: "Health", index: "^GSPC" },
+      { ticker: "ADBE", name: "Adobe", sector: "Tech", index: "^GSPC" },
+      { ticker: "CSCO", name: "Cisco", sector: "Tech", index: "^GSPC" },
+      { ticker: "ORCL", name: "Oracle", sector: "Tech", index: "^GSPC" },
+      { ticker: "ACN", name: "Accenture", sector: "Tech", index: "^GSPC" },
+      { ticker: "MCD", name: "McDonald's", sector: "Consumer", index: "^GSPC" },
+      { ticker: "IBM", name: "IBM", sector: "Tech", index: "^GSPC" },
+      { ticker: "INTC", name: "Intel", sector: "Tech", index: "^GSPC" },
+      { ticker: "QCOM", name: "Qualcomm", sector: "Tech", index: "^GSPC" },
+      { ticker: "TXN", name: "Texas Instruments", sector: "Tech", index: "^GSPC" },
+      { ticker: "AMAT", name: "Applied Materials", sector: "Tech", index: "^GSPC" },
+      { ticker: "NOW", name: "ServiceNow", sector: "Tech", index: "^GSPC" },
+      { ticker: "ISRG", name: "Intuitive Surgical", sector: "Health", index: "^GSPC" },
+      { ticker: "BKNG", name: "Booking Holdings", sector: "Consumer", index: "^GSPC" },
+      { ticker: "GE", name: "GE Aerospace", sector: "Industrials", index: "^GSPC" },
+      { ticker: "CAT", name: "Caterpillar", sector: "Industrials", index: "^GSPC" },
+      { ticker: "SPGI", name: "S&P Global", sector: "Financials", index: "^GSPC" },
+      { ticker: "AXP", name: "American Express", sector: "Financials", index: "^GSPC" },
+      { ticker: "GS", name: "Goldman Sachs", sector: "Financials", index: "^GSPC" },
+      { ticker: "MS", name: "Morgan Stanley", sector: "Financials", index: "^GSPC" },
+      { ticker: "BLK", name: "BlackRock", sector: "Financials", index: "^GSPC" },
+
+      // === Hang Seng (HSI) ===
+      { ticker: "0700.HK", name: "Tencent", sector: "Comm", index: "^HSI" },
+      { ticker: "9988.HK", name: "Alibaba", sector: "Consumer", index: "^HSI" },
+      { ticker: "3690.HK", name: "Meituan", sector: "Consumer", index: "^HSI" },
+      { ticker: "1810.HK", name: "Xiaomi", sector: "Tech", index: "^HSI" },
+      { ticker: "0939.HK", name: "CCB", sector: "Financials", index: "^HSI" },
+      { ticker: "1299.HK", name: "AIA", sector: "Financials", index: "^HSI" },
+      { ticker: "2318.HK", name: "Ping An", sector: "Financials", index: "^HSI" },
+      { ticker: "0388.HK", name: "HKEX", sector: "Financials", index: "^HSI" },
+      { ticker: "1398.HK", name: "ICBC", sector: "Financials", index: "^HSI" },
+      { ticker: "3988.HK", name: "Bank of China", sector: "Financials", index: "^HSI" },
+      { ticker: "0005.HK", name: "HSBC", sector: "Financials", index: "^HSI" },
+      { ticker: "1211.HK", name: "BYD", sector: "Auto", index: "^HSI" },
+      { ticker: "9618.HK", name: "JD.com", sector: "Consumer", index: "^HSI" },
+      { ticker: "9888.HK", name: "Baidu", sector: "Tech", index: "^HSI" },
+      { ticker: "0992.HK", name: "Lenovo", sector: "Tech", index: "^HSI" },
+      { ticker: "2382.HK", name: "Sunny Optical", sector: "Tech", index: "^HSI" },
+      { ticker: "2020.HK", name: "ANTA Sports", sector: "Consumer", index: "^HSI" },
+      { ticker: "2269.HK", name: "Wuxi Biologics", sector: "Health", index: "^HSI" },
+      { ticker: "1093.HK", name: "CSPC Pharma", sector: "Health", index: "^HSI" },
+      { ticker: "6862.HK", name: "Haidilao", sector: "Consumer", index: "^HSI" },
+      { ticker: "0669.HK", name: "Techtronic", sector: "Industrials", index: "^HSI" },
+      { ticker: "2388.HK", name: "BOC Hong Kong", sector: "Financials", index: "^HSI" },
+      { ticker: "0016.HK", name: "SHK Properties", sector: "REIT", index: "^HSI" },
+      { ticker: "0001.HK", name: "CK Hutchison", sector: "Conglomerate", index: "^HSI" },
+      { ticker: "0002.HK", name: "CLP Holdings", sector: "Utilities", index: "^HSI" },
+      { ticker: "0003.HK", name: "HK & China Gas", sector: "Utilities", index: "^HSI" },
+      { ticker: "0011.HK", name: "Hang Seng Bank", sector: "Financials", index: "^HSI" },
+      { ticker: "0027.HK", name: "Galaxy Entertainment", sector: "Consumer", index: "^HSI" },
+      { ticker: "0175.HK", name: "Geely Auto", sector: "Auto", index: "^HSI" },
+      { ticker: "0883.HK", name: "CNOOC", sector: "Energy", index: "^HSI" },
+
+      // === STI (Singapore) ===
+      { ticker: "D05.SI", name: "DBS", sector: "Financials", index: "^STI" },
+      { ticker: "O39.SI", name: "OCBC", sector: "Financials", index: "^STI" },
+      { ticker: "U11.SI", name: "UOB", sector: "Financials", index: "^STI" },
+      { ticker: "Z74.SI", name: "Singtel", sector: "Comm", index: "^STI" },
+      { ticker: "C6L.SI", name: "Singapore Airlines", sector: "Consumer", index: "^STI" },
+      { ticker: "BN4.SI", name: "Keppel", sector: "Conglomerate", index: "^STI" },
+      { ticker: "F34.SI", name: "Wilmar", sector: "Consumer", index: "^STI" },
+      { ticker: "C38U.SI", name: "CapitaLand Integrated", sector: "REIT", index: "^STI" },
+      { ticker: "A17U.SI", name: "CapitaLand Ascendas REIT", sector: "REIT", index: "^STI" },
+      { ticker: "J36.SI", name: "Jardine Matheson", sector: "Conglomerate", index: "^STI" },
+      { ticker: "S68.SI", name: "Singapore Exchange", sector: "Financials", index: "^STI" },
+      { ticker: "U14.SI", name: "UOL", sector: "REIT", index: "^STI" },
+      { ticker: "H78.SI", name: "Hongkong Land", sector: "REIT", index: "^STI" },
+      { ticker: "Y92.SI", name: "Thai Beverage", sector: "Consumer", index: "^STI" },
+      { ticker: "G13.SI", name: "Genting Singapore", sector: "Consumer", index: "^STI" },
+      { ticker: "C09.SI", name: "City Developments", sector: "REIT", index: "^STI" },
+      { ticker: "S63.SI", name: "ST Engineering", sector: "Industrials", index: "^STI" },
+      { ticker: "V03.SI", name: "Venture Corporation", sector: "Tech", index: "^STI" },
+      { ticker: "BS6.SI", name: "Yangzijiang", sector: "Industrials", index: "^STI" },
+      { ticker: "N2IU.SI", name: "Mapletree Pan Asia", sector: "REIT", index: "^STI" },
+      { ticker: "M44U.SI", name: "Mapletree Logistics", sector: "REIT", index: "^STI" },
+      { ticker: "AJBU.SI", name: "Keppel DC REIT", sector: "REIT", index: "^STI" },
+      { ticker: "ME8U.SI", name: "Mapletree Industrial", sector: "REIT", index: "^STI" },
+      { ticker: "C52.SI", name: "ComfortDelGro", sector: "Consumer", index: "^STI" },
+      { ticker: "S58.SI", name: "SATS", sector: "Consumer", index: "^STI" },
+      { ticker: "U96.SI", name: "Sembcorp Industries", sector: "Utilities", index: "^STI" },
+      { ticker: "CC3.SI", name: "StarHub", sector: "Comm", index: "^STI" },
+      { ticker: "J69U.SI", name: "Frasers Centrepoint", sector: "REIT", index: "^STI" },
+      { ticker: "BUOU.SI", name: "Frasers Logistics", sector: "REIT", index: "^STI" },
+      { ticker: "T82U.SI", name: "Suntec REIT", sector: "REIT", index: "^STI" }
     ];
 
-    const INDEX = "^RUT"; // Russell 2000
-    const EXTRA = ["^GSPC", "DX-Y.NYB", "^TNX"];
+    const INDICES = ["^GSPC", "^HSI", "^STI", "DX-Y.NYB", "^TNX"];
 
     async function fetchChart(symbol) {
       const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=2mo`;
       const res = await fetch(url);
-      if (!res.ok) throw new Error(`${symbol}: ${res.status}`);
+      if (!res.ok) throw new Error(symbol + ": " + res.status);
       const json = await res.json();
       const result = json.chart?.result?.[0];
-      if (!result) throw new Error(`${symbol}: no result`);
-      const timestamps = result.timestamp || [];
-      const quote = result.indicators?.quote?.[0] || {};
-      const closes = quote.close || [];
-      const volumes = quote.volume || [];
+      if (!result) throw new Error(symbol + ": no data");
+      const ts = result.timestamp || [];
+      const q = result.indicators?.quote?.[0] || {};
+      const closes = q.close || [];
+      const vols = q.volume || [];
       const series = [];
-      for (let i = 0; i < timestamps.length; i++) {
-        if (closes[i] != null && !isNaN(closes[i])) {
-          series.push({ close: closes[i], volume: volumes[i] || 0 });
-        }
+      for (let i = 0; i < ts.length; i++) {
+        if (closes[i] != null && !isNaN(closes[i])) series.push({ close: closes[i], volume: vols[i] || 0 });
       }
       return series;
     }
 
-    function calcReturn(series, days) {
-      if (!series || series.length < days + 1) return null;
-      const end = series[series.length - 1].close;
-      const start = series[series.length - 1 - days].close;
-      return ((end / start) - 1) * 100;
+    function calcReturn(s, days) {
+      if (!s || s.length < days + 1) return null;
+      return ((s[s.length-1].close / s[s.length-1-days].close) - 1) * 100;
     }
-
-    function calcTrend(series, days = 5) {
-      if (!series || series.length < days + 1) return "—";
-      const chg = (series[series.length - 1].close / series[series.length - 1 - days].close) - 1;
+    function calcTrend(s, days=5) {
+      if (!s || s.length < days + 1) return "—";
+      const chg = s[s.length-1].close / s[s.length-1-days].close - 1;
       if (chg > 0.005) return "Up";
       if (chg < -0.005) return "Down";
       return "Flat";
     }
-
-    function calcVolRatio(series, lookback = 20) {
-      if (!series || series.length < lookback + 1) return null;
-      const recent = series[series.length - 1].volume;
+    function calcVolRatio(s, lb=20) {
+      if (!s || s.length < lb + 1) return null;
+      const recent = s[s.length-1].volume;
       let sum = 0;
-      for (let i = series.length - 1 - lookback; i < series.length - 1; i++) sum += series[i].volume;
-      const avg = sum / lookback;
-      return avg > 0 ? recent / avg : null;
+      for (let i = s.length-1-lb; i < s.length-1; i++) sum += s[i].volume;
+      return sum > 0 ? recent / (sum / lb) : null;
     }
 
     function setStatus(type, msg) {
@@ -357,138 +296,82 @@
       const tbody = document.getElementById("shortlist-body");
       tbody.innerHTML = "";
       if (!rows.length) {
-        tbody.innerHTML = `<tr class="loading-row"><td colspan="8">No data returned. Yahoo may be blocking requests from this origin (CORS). Try Refresh or open the HTML file locally.</td></tr>`;
+        tbody.innerHTML = `<tr class="loading-row"><td colspan="8">No data returned. Yahoo is often blocked by CORS on GitHub Pages. Download the HTML and open it locally, or try Refresh.</td></tr>`;
         return;
       }
-      rows.forEach((row, idx) => {
+      rows.forEach((r, i) => {
         const tr = document.createElement("tr");
-        const rsClass = row.rs >= 0 ? "positive" : "negative";
-        const trendClass = row.trend === "Up" ? "positive" : (row.trend === "Down" ? "negative" : "");
-        const volClass = row.vol != null && row.vol > 1 ? "positive" : "negative";
-        const statusTag = row.pass
-          ? '<span class="tag tag-pass">Eligible</span>'
-          : '<span class="tag tag-fail">Filtered</span>';
-        tr.innerHTML = `
-          <td class="rank">${idx + 1}</td>
-          <td><strong>${row.ticker}</strong></td>
-          <td>${row.name}</td>
-          <td><span class="tag tag-sector">${row.sector}</span></td>
-          <td class="${rsClass}">${row.rs != null ? (row.rs > 0 ? "+" : "") + row.rs.toFixed(1) + "%" : "—"}</td>
-          <td class="${trendClass}">${row.trend}</td>
-          <td class="${volClass}">${row.vol != null ? row.vol.toFixed(1) + "x" : "—"}</td>
-          <td>${statusTag}</td>`;
+        const rsC = r.rs >= 0 ? "positive" : "negative";
+        const trC = r.trend === "Up" ? "positive" : (r.trend === "Down" ? "negative" : "");
+        const voC = r.vol != null && r.vol > 1 ? "positive" : "negative";
+        const tag = r.pass ? '<span class="tag tag-pass">Eligible</span>' : '<span class="tag tag-fail">Filtered</span>';
+        tr.innerHTML = `<td class="rank">${i+1}</td><td><strong>${r.ticker}</strong></td><td>${r.name}</td><td><span class="tag tag-sector">${r.sector}</span></td><td class="${rsC}">${r.rs!=null?(r.rs>0?"+":"")+r.rs.toFixed(1)+"%":"—"}</td><td class="${trC}">${r.trend}</td><td class="${voC}">${r.vol!=null?r.vol.toFixed(1)+"x":"—"}</td><td>${tag}</td>`;
         tbody.appendChild(tr);
       });
     }
 
     function updateRegime(data) {
-      const spx = data["^GSPC"];
-      const usd = data["DX-Y.NYB"];
-      const tnx = data["^TNX"];
-
-      let equity = "Neutral", equityClass = "regime-neutral";
-      if (spx) {
-        const r5 = calcReturn(spx, 5);
-        if (r5 != null) {
-          if (r5 > 1.5) { equity = "Risk-On"; equityClass = "regime-on"; }
-          else if (r5 < -1.5) { equity = "Risk-Off"; equityClass = "regime-off"; }
-        }
-      }
-
-      let rates = "Neutral", ratesClass = "regime-neutral";
-      if (tnx && tnx.length > 5) {
-        const chg = tnx[tnx.length-1].close - tnx[tnx.length-6].close;
-        if (chg > 0.15) { rates = "Tightening"; ratesClass = "regime-off"; }
-        else if (chg < -0.15) { rates = "Easing"; ratesClass = "regime-on"; }
-      }
-
-      let usdReg = "Neutral", usdClass = "regime-neutral";
-      if (usd) {
-        const r5 = calcReturn(usd, 5);
-        if (r5 != null) {
-          if (r5 > 0.8) { usdReg = "Strong"; usdClass = "regime-off"; }
-          else if (r5 < -0.8) { usdReg = "Weak"; usdClass = "regime-on"; }
-        }
-      }
-
-      let overall = "NEUTRAL", overallClass = "regime-neutral";
-      if (equity === "Risk-On" && rates !== "Tightening" && usdReg !== "Strong") {
-        overall = "ALLOW LONGS"; overallClass = "regime-on";
-      } else if (equity === "Risk-Off" || rates === "Tightening") {
-        overall = "CAUTION / NO NEW"; overallClass = "regime-off";
-      }
-
-      document.getElementById("reg-equity").textContent = equity;
-      document.getElementById("reg-equity").className = "regime-value " + equityClass;
-      document.getElementById("reg-rates").textContent = rates;
-      document.getElementById("reg-rates").className = "regime-value " + ratesClass;
-      document.getElementById("reg-usd").textContent = usdReg;
-      document.getElementById("reg-usd").className = "regime-value " + usdClass;
-      document.getElementById("reg-overall").textContent = overall;
-      document.getElementById("reg-overall").className = "regime-value " + overallClass;
+      const spx = data["^GSPC"], usd = data["DX-Y.NYB"], tnx = data["^TNX"];
+      let equity = "Neutral", eC = "regime-neutral";
+      if (spx) { const r = calcReturn(spx,5); if (r!=null) { if (r>1.5){equity="Risk-On";eC="regime-on";} else if (r<-1.5){equity="Risk-Off";eC="regime-off";} } }
+      let rates = "Neutral", rC = "regime-neutral";
+      if (tnx && tnx.length>5) { const chg = tnx[tnx.length-1].close - tnx[tnx.length-6].close; if (chg>0.15){rates="Tightening";rC="regime-off";} else if (chg<-0.15){rates="Easing";rC="regime-on";} }
+      let usdR = "Neutral", uC = "regime-neutral";
+      if (usd) { const r = calcReturn(usd,5); if (r!=null) { if (r>0.8){usdR="Strong";uC="regime-off";} else if (r<-0.8){usdR="Weak";uC="regime-on";} } }
+      let overall = "NEUTRAL", oC = "regime-neutral";
+      if (equity==="Risk-On" && rates!=="Tightening" && usdR!=="Strong") { overall="ALLOW LONGS"; oC="regime-on"; }
+      else if (equity==="Risk-Off" || rates==="Tightening") { overall="CAUTION / NO NEW"; oC="regime-off"; }
+      document.getElementById("reg-equity").textContent = equity; document.getElementById("reg-equity").className = "regime-value "+eC;
+      document.getElementById("reg-rates").textContent = rates; document.getElementById("reg-rates").className = "regime-value "+rC;
+      document.getElementById("reg-usd").textContent = usdR; document.getElementById("reg-usd").className = "regime-value "+uC;
+      document.getElementById("reg-overall").textContent = overall; document.getElementById("reg-overall").className = "regime-value "+oC;
       document.getElementById("regime-status").textContent = overall.includes("ALLOW") ? "Risk-On" : (overall.includes("CAUTION") ? "Risk-Off" : "Neutral");
-      document.getElementById("regime-status").className = overallClass;
+      document.getElementById("regime-status").className = oC;
     }
 
     async function loadLiveData() {
       const btn = document.getElementById("refresh-btn");
       btn.disabled = true;
-      setStatus("loading", "Loading Russell 2000 names from Yahoo Finance…");
+      setStatus("loading", "Loading Core Futures universe (SPX + HSI + STI)…");
       document.getElementById("shortlist-body").innerHTML = `<tr class="loading-row"><td colspan="8">Fetching data…</td></tr>`;
 
       try {
-        const symbols = new Set([INDEX, ...EXTRA]);
-        UNIVERSE.forEach(u => symbols.add(u.ticker));
+        const symbols = new Set(INDICES);
+        UNIVERSE.forEach(u => { symbols.add(u.ticker); symbols.add(u.index); });
 
         const data = {};
-        let success = 0;
-
-        // Sequential fetch with small delay to reduce rate-limit / CORS issues
+        let ok = 0;
         for (const sym of symbols) {
           try {
             data[sym] = await fetchChart(sym);
-            success++;
-          } catch (e) {
-            console.warn(e);
-            data[sym] = null;
-          }
-          await new Promise(r => setTimeout(r, 120)); // polite delay
+            ok++;
+          } catch (e) { console.warn(e); data[sym] = null; }
+          await new Promise(r => setTimeout(r, 100));
         }
 
-        const indexSeries = data[INDEX];
         const rows = [];
-
         for (const u of UNIVERSE) {
-          const stockSeries = data[u.ticker];
-          if (!stockSeries || stockSeries.length < 15 || !indexSeries || indexSeries.length < 15) continue;
-
-          const stockRet10 = calcReturn(stockSeries, 10);
-          const indexRet10 = calcReturn(indexSeries, 10);
-          if (stockRet10 == null || indexRet10 == null) continue;
-
-          const rs = stockRet10 - indexRet10;
-          const trend = calcTrend(stockSeries, 5);
-          const vol = calcVolRatio(stockSeries, 20);
-          const pass = (trend === "Up" || trend === "Flat") && (vol == null || vol > 1.0);
-
+          const s = data[u.ticker], idx = data[u.index];
+          if (!s || s.length < 15 || !idx || idx.length < 15) continue;
+          const sr = calcReturn(s, 10), ir = calcReturn(idx, 10);
+          if (sr == null || ir == null) continue;
+          const rs = sr - ir;
+          const trend = calcTrend(s, 5);
+          const vol = calcVolRatio(s, 20);
+          const pass = (trend === "Up" || trend === "Flat") && (vol == null || vol > 1);
           rows.push({ ticker: u.ticker, name: u.name, sector: u.sector, rs, trend, vol, pass });
         }
 
-        rows.sort((a, b) => b.rs - a.rs);
+        rows.sort((a,b) => b.rs - a.rs);
         renderTable(rows);
         updateRegime(data);
 
-        const now = new Date();
-        document.getElementById("last-update").textContent = now.toLocaleString("en-HK", { timeZone: "Asia/Hong_Kong" });
-
-        if (rows.length > 0) {
-          setStatus("live", `Live data · ${rows.length} names ranked · ${success} symbols fetched · Yahoo Finance`);
-        } else {
-          setStatus("error", `Fetched ${success} symbols but could not build rankings. Yahoo may be blocking this origin (CORS). Try Refresh or open the file locally.`);
-        }
+        document.getElementById("last-update").textContent = new Date().toLocaleString("en-HK", {timeZone:"Asia/Hong_Kong"});
+        if (rows.length) setStatus("live", `Live · ${rows.length} names ranked · ${ok} symbols fetched · Yahoo`);
+        else setStatus("error", `Fetched ${ok} symbols but no rankings. Yahoo CORS is likely blocking this origin. Open the HTML file locally.`);
       } catch (err) {
         console.error(err);
-        setStatus("error", "Failed to load data. Yahoo Finance endpoints are often blocked by browser CORS on GitHub Pages.");
+        setStatus("error", "Failed to load. Yahoo endpoints are frequently blocked by browser CORS on GitHub Pages.");
         document.getElementById("shortlist-body").innerHTML = `<tr class="loading-row"><td colspan="8">Error loading data</td></tr>`;
       } finally {
         btn.disabled = false;
