@@ -1,0 +1,36 @@
+name: Update RS Data
+
+on:
+  schedule:
+    # Weekdays 01:00 UTC ≈ 09:00 HKT
+    - cron: "0 1 * * 1-5"
+  workflow_dispatch:  # allow manual run
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch data & compute rankings
+        run: python scripts/update_data.py
+
+      - name: Commit & push data/latest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: update live RS data $(date -u +%Y-%m-%d)"
+            git push
+          fi
