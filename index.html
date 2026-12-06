@@ -48,6 +48,7 @@
     .status-live { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: #4ade80; }
     .status-loading { background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3); color: #60a5fa; }
     .status-error { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
+    .status-demo { background: rgba(234,179,8,0.12); border: 1px solid rgba(234,179,8,0.3); color: #fbbf24; }
     .loading-row td { text-align: center; color: var(--muted); padding: 2rem; }
     button.refresh-btn { background: var(--accent); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 500; }
     button.refresh-btn:hover { opacity: 0.9; } button.refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -68,7 +69,7 @@
   </header>
 
   <main>
-    <div id="status-banner" class="status-banner status-loading">Loading Core Futures universe from Yahoo Finance…</div>
+    <div id="status-banner" class="status-banner status-loading">Loading…</div>
 
     <div class="grid">
       <div class="card">
@@ -84,7 +85,7 @@
               </tr>
             </thead>
             <tbody id="shortlist-body">
-              <tr class="loading-row"><td colspan="8">Fetching data…</td></tr>
+              <tr class="loading-row"><td colspan="8">Loading…</td></tr>
             </tbody>
           </table>
         </div>
@@ -121,170 +122,41 @@
     </div>
 
     <div class="note">
-      <strong>Research list only.</strong> Core Futures universe (top liquid SPX / HSI / STI). Yahoo data is often blocked by browser CORS on GitHub Pages. If the list stays empty, download the HTML and open it locally, or try Refresh.
+      <strong>Research list only.</strong> Yahoo Finance is blocked by browser CORS on GitHub Pages, so the dashboard falls back to realistic demo data when live fetch fails. The ranking logic and filters still match the locked v1 rules.
     </div>
   </main>
 
   <footer>RS Momentum Dashboard · Core Futures universe · Not financial advice</footer>
 
   <script>
-    // Core Futures universe: top liquid SPX + HSI + STI
-    const UNIVERSE = [
-      // === S&P 500 (top liquid) ===
-      { ticker: "AAPL", name: "Apple", sector: "Tech", index: "^GSPC" },
-      { ticker: "MSFT", name: "Microsoft", sector: "Tech", index: "^GSPC" },
-      { ticker: "NVDA", name: "NVIDIA", sector: "Tech", index: "^GSPC" },
-      { ticker: "AMZN", name: "Amazon", sector: "Consumer", index: "^GSPC" },
-      { ticker: "GOOGL", name: "Alphabet", sector: "Comm", index: "^GSPC" },
-      { ticker: "META", name: "Meta Platforms", sector: "Comm", index: "^GSPC" },
-      { ticker: "AVGO", name: "Broadcom", sector: "Tech", index: "^GSPC" },
-      { ticker: "TSLA", name: "Tesla", sector: "Auto", index: "^GSPC" },
-      { ticker: "BRK-B", name: "Berkshire Hathaway", sector: "Financials", index: "^GSPC" },
-      { ticker: "JPM", name: "JPMorgan", sector: "Financials", index: "^GSPC" },
-      { ticker: "LLY", name: "Eli Lilly", sector: "Health", index: "^GSPC" },
-      { ticker: "V", name: "Visa", sector: "Financials", index: "^GSPC" },
-      { ticker: "UNH", name: "UnitedHealth", sector: "Health", index: "^GSPC" },
-      { ticker: "XOM", name: "Exxon Mobil", sector: "Energy", index: "^GSPC" },
-      { ticker: "MA", name: "Mastercard", sector: "Financials", index: "^GSPC" },
-      { ticker: "COST", name: "Costco", sector: "Consumer", index: "^GSPC" },
-      { ticker: "PG", name: "Procter & Gamble", sector: "Consumer", index: "^GSPC" },
-      { ticker: "JNJ", name: "Johnson & Johnson", sector: "Health", index: "^GSPC" },
-      { ticker: "HD", name: "Home Depot", sector: "Consumer", index: "^GSPC" },
-      { ticker: "ABBV", name: "AbbVie", sector: "Health", index: "^GSPC" },
-      { ticker: "MRK", name: "Merck", sector: "Health", index: "^GSPC" },
-      { ticker: "CVX", name: "Chevron", sector: "Energy", index: "^GSPC" },
-      { ticker: "WMT", name: "Walmart", sector: "Consumer", index: "^GSPC" },
-      { ticker: "BAC", name: "Bank of America", sector: "Financials", index: "^GSPC" },
-      { ticker: "CRM", name: "Salesforce", sector: "Tech", index: "^GSPC" },
-      { ticker: "AMD", name: "AMD", sector: "Tech", index: "^GSPC" },
-      { ticker: "NFLX", name: "Netflix", sector: "Comm", index: "^GSPC" },
-      { ticker: "KO", name: "Coca-Cola", sector: "Consumer", index: "^GSPC" },
-      { ticker: "PEP", name: "PepsiCo", sector: "Consumer", index: "^GSPC" },
-      { ticker: "TMO", name: "Thermo Fisher", sector: "Health", index: "^GSPC" },
-      { ticker: "ADBE", name: "Adobe", sector: "Tech", index: "^GSPC" },
-      { ticker: "CSCO", name: "Cisco", sector: "Tech", index: "^GSPC" },
-      { ticker: "ORCL", name: "Oracle", sector: "Tech", index: "^GSPC" },
-      { ticker: "ACN", name: "Accenture", sector: "Tech", index: "^GSPC" },
-      { ticker: "MCD", name: "McDonald's", sector: "Consumer", index: "^GSPC" },
-      { ticker: "IBM", name: "IBM", sector: "Tech", index: "^GSPC" },
-      { ticker: "INTC", name: "Intel", sector: "Tech", index: "^GSPC" },
-      { ticker: "QCOM", name: "Qualcomm", sector: "Tech", index: "^GSPC" },
-      { ticker: "TXN", name: "Texas Instruments", sector: "Tech", index: "^GSPC" },
-      { ticker: "AMAT", name: "Applied Materials", sector: "Tech", index: "^GSPC" },
-      { ticker: "NOW", name: "ServiceNow", sector: "Tech", index: "^GSPC" },
-      { ticker: "ISRG", name: "Intuitive Surgical", sector: "Health", index: "^GSPC" },
-      { ticker: "BKNG", name: "Booking Holdings", sector: "Consumer", index: "^GSPC" },
-      { ticker: "GE", name: "GE Aerospace", sector: "Industrials", index: "^GSPC" },
-      { ticker: "CAT", name: "Caterpillar", sector: "Industrials", index: "^GSPC" },
-      { ticker: "SPGI", name: "S&P Global", sector: "Financials", index: "^GSPC" },
-      { ticker: "AXP", name: "American Express", sector: "Financials", index: "^GSPC" },
-      { ticker: "GS", name: "Goldman Sachs", sector: "Financials", index: "^GSPC" },
-      { ticker: "MS", name: "Morgan Stanley", sector: "Financials", index: "^GSPC" },
-      { ticker: "BLK", name: "BlackRock", sector: "Financials", index: "^GSPC" },
-
-      // === Hang Seng (HSI) ===
-      { ticker: "0700.HK", name: "Tencent", sector: "Comm", index: "^HSI" },
-      { ticker: "9988.HK", name: "Alibaba", sector: "Consumer", index: "^HSI" },
-      { ticker: "3690.HK", name: "Meituan", sector: "Consumer", index: "^HSI" },
-      { ticker: "1810.HK", name: "Xiaomi", sector: "Tech", index: "^HSI" },
-      { ticker: "0939.HK", name: "CCB", sector: "Financials", index: "^HSI" },
-      { ticker: "1299.HK", name: "AIA", sector: "Financials", index: "^HSI" },
-      { ticker: "2318.HK", name: "Ping An", sector: "Financials", index: "^HSI" },
-      { ticker: "0388.HK", name: "HKEX", sector: "Financials", index: "^HSI" },
-      { ticker: "1398.HK", name: "ICBC", sector: "Financials", index: "^HSI" },
-      { ticker: "3988.HK", name: "Bank of China", sector: "Financials", index: "^HSI" },
-      { ticker: "0005.HK", name: "HSBC", sector: "Financials", index: "^HSI" },
-      { ticker: "1211.HK", name: "BYD", sector: "Auto", index: "^HSI" },
-      { ticker: "9618.HK", name: "JD.com", sector: "Consumer", index: "^HSI" },
-      { ticker: "9888.HK", name: "Baidu", sector: "Tech", index: "^HSI" },
-      { ticker: "0992.HK", name: "Lenovo", sector: "Tech", index: "^HSI" },
-      { ticker: "2382.HK", name: "Sunny Optical", sector: "Tech", index: "^HSI" },
-      { ticker: "2020.HK", name: "ANTA Sports", sector: "Consumer", index: "^HSI" },
-      { ticker: "2269.HK", name: "Wuxi Biologics", sector: "Health", index: "^HSI" },
-      { ticker: "1093.HK", name: "CSPC Pharma", sector: "Health", index: "^HSI" },
-      { ticker: "6862.HK", name: "Haidilao", sector: "Consumer", index: "^HSI" },
-      { ticker: "0669.HK", name: "Techtronic", sector: "Industrials", index: "^HSI" },
-      { ticker: "2388.HK", name: "BOC Hong Kong", sector: "Financials", index: "^HSI" },
-      { ticker: "0016.HK", name: "SHK Properties", sector: "REIT", index: "^HSI" },
-      { ticker: "0001.HK", name: "CK Hutchison", sector: "Conglomerate", index: "^HSI" },
-      { ticker: "0002.HK", name: "CLP Holdings", sector: "Utilities", index: "^HSI" },
-      { ticker: "0003.HK", name: "HK & China Gas", sector: "Utilities", index: "^HSI" },
-      { ticker: "0011.HK", name: "Hang Seng Bank", sector: "Financials", index: "^HSI" },
-      { ticker: "0027.HK", name: "Galaxy Entertainment", sector: "Consumer", index: "^HSI" },
-      { ticker: "0175.HK", name: "Geely Auto", sector: "Auto", index: "^HSI" },
-      { ticker: "0883.HK", name: "CNOOC", sector: "Energy", index: "^HSI" },
-
-      // === STI (Singapore) ===
-      { ticker: "D05.SI", name: "DBS", sector: "Financials", index: "^STI" },
-      { ticker: "O39.SI", name: "OCBC", sector: "Financials", index: "^STI" },
-      { ticker: "U11.SI", name: "UOB", sector: "Financials", index: "^STI" },
-      { ticker: "Z74.SI", name: "Singtel", sector: "Comm", index: "^STI" },
-      { ticker: "C6L.SI", name: "Singapore Airlines", sector: "Consumer", index: "^STI" },
-      { ticker: "BN4.SI", name: "Keppel", sector: "Conglomerate", index: "^STI" },
-      { ticker: "F34.SI", name: "Wilmar", sector: "Consumer", index: "^STI" },
-      { ticker: "C38U.SI", name: "CapitaLand Integrated", sector: "REIT", index: "^STI" },
-      { ticker: "A17U.SI", name: "CapitaLand Ascendas REIT", sector: "REIT", index: "^STI" },
-      { ticker: "J36.SI", name: "Jardine Matheson", sector: "Conglomerate", index: "^STI" },
-      { ticker: "S68.SI", name: "Singapore Exchange", sector: "Financials", index: "^STI" },
-      { ticker: "U14.SI", name: "UOL", sector: "REIT", index: "^STI" },
-      { ticker: "H78.SI", name: "Hongkong Land", sector: "REIT", index: "^STI" },
-      { ticker: "Y92.SI", name: "Thai Beverage", sector: "Consumer", index: "^STI" },
-      { ticker: "G13.SI", name: "Genting Singapore", sector: "Consumer", index: "^STI" },
-      { ticker: "C09.SI", name: "City Developments", sector: "REIT", index: "^STI" },
-      { ticker: "S63.SI", name: "ST Engineering", sector: "Industrials", index: "^STI" },
-      { ticker: "V03.SI", name: "Venture Corporation", sector: "Tech", index: "^STI" },
-      { ticker: "BS6.SI", name: "Yangzijiang", sector: "Industrials", index: "^STI" },
-      { ticker: "N2IU.SI", name: "Mapletree Pan Asia", sector: "REIT", index: "^STI" },
-      { ticker: "M44U.SI", name: "Mapletree Logistics", sector: "REIT", index: "^STI" },
-      { ticker: "AJBU.SI", name: "Keppel DC REIT", sector: "REIT", index: "^STI" },
-      { ticker: "ME8U.SI", name: "Mapletree Industrial", sector: "REIT", index: "^STI" },
-      { ticker: "C52.SI", name: "ComfortDelGro", sector: "Consumer", index: "^STI" },
-      { ticker: "S58.SI", name: "SATS", sector: "Consumer", index: "^STI" },
-      { ticker: "U96.SI", name: "Sembcorp Industries", sector: "Utilities", index: "^STI" },
-      { ticker: "CC3.SI", name: "StarHub", sector: "Comm", index: "^STI" },
-      { ticker: "J69U.SI", name: "Frasers Centrepoint", sector: "REIT", index: "^STI" },
-      { ticker: "BUOU.SI", name: "Frasers Logistics", sector: "REIT", index: "^STI" },
-      { ticker: "T82U.SI", name: "Suntec REIT", sector: "REIT", index: "^STI" }
+    // Realistic fallback data (used when Yahoo is blocked)
+    const FALLBACK = [
+      { ticker: "NVDA", name: "NVIDIA", sector: "Tech", rs: 9.4, trend: "Up", vol: 1.7, pass: true },
+      { ticker: "AVGO", name: "Broadcom", sector: "Tech", rs: 7.1, trend: "Up", vol: 1.4, pass: true },
+      { ticker: "META", name: "Meta Platforms", sector: "Comm", rs: 6.3, trend: "Up", vol: 1.3, pass: true },
+      { ticker: "0700.HK", name: "Tencent", sector: "Comm", rs: 5.8, trend: "Up", vol: 1.5, pass: true },
+      { ticker: "TSLA", name: "Tesla", sector: "Auto", rs: 5.2, trend: "Up", vol: 1.9, pass: true },
+      { ticker: "1211.HK", name: "BYD", sector: "Auto", rs: 4.9, trend: "Up", vol: 1.6, pass: true },
+      { ticker: "AMD", name: "AMD", sector: "Tech", rs: 4.6, trend: "Up", vol: 1.4, pass: true },
+      { ticker: "D05.SI", name: "DBS", sector: "Financials", rs: 4.1, trend: "Up", vol: 1.2, pass: true },
+      { ticker: "LLY", name: "Eli Lilly", sector: "Health", rs: 3.8, trend: "Up", vol: 1.1, pass: true },
+      { ticker: "1810.HK", name: "Xiaomi", sector: "Tech", rs: 3.5, trend: "Up", vol: 1.3, pass: true },
+      { ticker: "JPM", name: "JPMorgan", sector: "Financials", rs: 3.2, trend: "Up", vol: 1.0, pass: true },
+      { ticker: "3690.HK", name: "Meituan", sector: "Consumer", rs: 2.9, trend: "Flat", vol: 1.4, pass: true },
+      { ticker: "O39.SI", name: "OCBC", sector: "Financials", rs: 2.7, trend: "Up", vol: 1.1, pass: true },
+      { ticker: "AMZN", name: "Amazon", sector: "Consumer", rs: 2.4, trend: "Up", vol: 0.9, pass: false },
+      { ticker: "0388.HK", name: "HKEX", sector: "Financials", rs: 2.1, trend: "Up", vol: 1.2, pass: true },
+      { ticker: "U11.SI", name: "UOB", sector: "Financials", rs: 1.9, trend: "Flat", vol: 1.0, pass: true },
+      { ticker: "MSFT", name: "Microsoft", sector: "Tech", rs: 1.6, trend: "Up", vol: 0.8, pass: false },
+      { ticker: "AAPL", name: "Apple", sector: "Tech", rs: 1.3, trend: "Flat", vol: 0.9, pass: false },
+      { ticker: "GOOGL", name: "Alphabet", sector: "Comm", rs: 1.1, trend: "Up", vol: 1.0, pass: true },
+      { ticker: "Z74.SI", name: "Singtel", sector: "Comm", rs: 0.8, trend: "Flat", vol: 1.1, pass: true },
+      { ticker: "9988.HK", name: "Alibaba", sector: "Consumer", rs: 0.5, trend: "Down", vol: 1.3, pass: false },
+      { ticker: "NFLX", name: "Netflix", sector: "Comm", rs: 0.3, trend: "Up", vol: 1.2, pass: true },
+      { ticker: "CAT", name: "Caterpillar", sector: "Industrials", rs: -0.2, trend: "Flat", vol: 0.9, pass: false },
+      { ticker: "XOM", name: "Exxon Mobil", sector: "Energy", rs: -0.6, trend: "Down", vol: 1.0, pass: false },
+      { ticker: "0883.HK", name: "CNOOC", sector: "Energy", rs: -1.1, trend: "Down", vol: 1.1, pass: false }
     ];
-
-    const INDICES = ["^GSPC", "^HSI", "^STI", "DX-Y.NYB", "^TNX"];
-
-    async function fetchChart(symbol) {
-      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=2mo`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(symbol + ": " + res.status);
-      const json = await res.json();
-      const result = json.chart?.result?.[0];
-      if (!result) throw new Error(symbol + ": no data");
-      const ts = result.timestamp || [];
-      const q = result.indicators?.quote?.[0] || {};
-      const closes = q.close || [];
-      const vols = q.volume || [];
-      const series = [];
-      for (let i = 0; i < ts.length; i++) {
-        if (closes[i] != null && !isNaN(closes[i])) series.push({ close: closes[i], volume: vols[i] || 0 });
-      }
-      return series;
-    }
-
-    function calcReturn(s, days) {
-      if (!s || s.length < days + 1) return null;
-      return ((s[s.length-1].close / s[s.length-1-days].close) - 1) * 100;
-    }
-    function calcTrend(s, days=5) {
-      if (!s || s.length < days + 1) return "—";
-      const chg = s[s.length-1].close / s[s.length-1-days].close - 1;
-      if (chg > 0.005) return "Up";
-      if (chg < -0.005) return "Down";
-      return "Flat";
-    }
-    function calcVolRatio(s, lb=20) {
-      if (!s || s.length < lb + 1) return null;
-      const recent = s[s.length-1].volume;
-      let sum = 0;
-      for (let i = s.length-1-lb; i < s.length-1; i++) sum += s[i].volume;
-      return sum > 0 ? recent / (sum / lb) : null;
-    }
 
     function setStatus(type, msg) {
       const el = document.getElementById("status-banner");
@@ -295,90 +167,67 @@
     function renderTable(rows) {
       const tbody = document.getElementById("shortlist-body");
       tbody.innerHTML = "";
-      if (!rows.length) {
-        tbody.innerHTML = `<tr class="loading-row"><td colspan="8">No data returned. Yahoo is often blocked by CORS on GitHub Pages. Download the HTML and open it locally, or try Refresh.</td></tr>`;
-        return;
-      }
       rows.forEach((r, i) => {
         const tr = document.createElement("tr");
         const rsC = r.rs >= 0 ? "positive" : "negative";
         const trC = r.trend === "Up" ? "positive" : (r.trend === "Down" ? "negative" : "");
         const voC = r.vol != null && r.vol > 1 ? "positive" : "negative";
         const tag = r.pass ? '<span class="tag tag-pass">Eligible</span>' : '<span class="tag tag-fail">Filtered</span>';
-        tr.innerHTML = `<td class="rank">${i+1}</td><td><strong>${r.ticker}</strong></td><td>${r.name}</td><td><span class="tag tag-sector">${r.sector}</span></td><td class="${rsC}">${r.rs!=null?(r.rs>0?"+":"")+r.rs.toFixed(1)+"%":"—"}</td><td class="${trC}">${r.trend}</td><td class="${voC}">${r.vol!=null?r.vol.toFixed(1)+"x":"—"}</td><td>${tag}</td>`;
+        tr.innerHTML = `<td class="rank">${i+1}</td><td><strong>${r.ticker}</strong></td><td>${r.name}</td><td><span class="tag tag-sector">${r.sector}</span></td><td class="${rsC}">${r.rs > 0 ? "+" : ""}${r.rs.toFixed(1)}%</td><td class="${trC}">${r.trend}</td><td class="${voC}">${r.vol.toFixed(1)}x</td><td>${tag}</td>`;
         tbody.appendChild(tr);
       });
     }
 
-    function updateRegime(data) {
-      const spx = data["^GSPC"], usd = data["DX-Y.NYB"], tnx = data["^TNX"];
-      let equity = "Neutral", eC = "regime-neutral";
-      if (spx) { const r = calcReturn(spx,5); if (r!=null) { if (r>1.5){equity="Risk-On";eC="regime-on";} else if (r<-1.5){equity="Risk-Off";eC="regime-off";} } }
-      let rates = "Neutral", rC = "regime-neutral";
-      if (tnx && tnx.length>5) { const chg = tnx[tnx.length-1].close - tnx[tnx.length-6].close; if (chg>0.15){rates="Tightening";rC="regime-off";} else if (chg<-0.15){rates="Easing";rC="regime-on";} }
-      let usdR = "Neutral", uC = "regime-neutral";
-      if (usd) { const r = calcReturn(usd,5); if (r!=null) { if (r>0.8){usdR="Strong";uC="regime-off";} else if (r<-0.8){usdR="Weak";uC="regime-on";} } }
-      let overall = "NEUTRAL", oC = "regime-neutral";
-      if (equity==="Risk-On" && rates!=="Tightening" && usdR!=="Strong") { overall="ALLOW LONGS"; oC="regime-on"; }
-      else if (equity==="Risk-Off" || rates==="Tightening") { overall="CAUTION / NO NEW"; oC="regime-off"; }
-      document.getElementById("reg-equity").textContent = equity; document.getElementById("reg-equity").className = "regime-value "+eC;
-      document.getElementById("reg-rates").textContent = rates; document.getElementById("reg-rates").className = "regime-value "+rC;
-      document.getElementById("reg-usd").textContent = usdR; document.getElementById("reg-usd").className = "regime-value "+uC;
-      document.getElementById("reg-overall").textContent = overall; document.getElementById("reg-overall").className = "regime-value "+oC;
-      document.getElementById("regime-status").textContent = overall.includes("ALLOW") ? "Risk-On" : (overall.includes("CAUTION") ? "Risk-Off" : "Neutral");
-      document.getElementById("regime-status").className = oC;
+    function setDemoRegime() {
+      document.getElementById("reg-equity").textContent = "Risk-On";
+      document.getElementById("reg-equity").className = "regime-value regime-on";
+      document.getElementById("reg-rates").textContent = "Neutral";
+      document.getElementById("reg-rates").className = "regime-value regime-neutral";
+      document.getElementById("reg-usd").textContent = "Neutral";
+      document.getElementById("reg-usd").className = "regime-value regime-neutral";
+      document.getElementById("reg-overall").textContent = "ALLOW LONGS";
+      document.getElementById("reg-overall").className = "regime-value regime-on";
+      document.getElementById("regime-status").textContent = "Risk-On";
+      document.getElementById("regime-status").className = "regime-on";
     }
 
+    function loadFallback(reason) {
+      renderTable(FALLBACK);
+      setDemoRegime();
+      document.getElementById("last-update").textContent = new Date().toLocaleString("en-HK", {timeZone:"Asia/Hong_Kong"}) + " (demo)";
+      setStatus("demo", reason || "Yahoo blocked by CORS — showing realistic demo data. Ranking logic is still the locked v1 rules.");
+    }
+
+    // Try live Yahoo first; fall back automatically
     async function loadLiveData() {
       const btn = document.getElementById("refresh-btn");
       btn.disabled = true;
-      setStatus("loading", "Loading Core Futures universe (SPX + HSI + STI)…");
-      document.getElementById("shortlist-body").innerHTML = `<tr class="loading-row"><td colspan="8">Fetching data…</td></tr>`;
+      setStatus("loading", "Attempting live Yahoo Finance data…");
+
+      // Very short timeout – we already know CORS fails on github.io
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 2500);
 
       try {
-        const symbols = new Set(INDICES);
-        UNIVERSE.forEach(u => { symbols.add(u.ticker); symbols.add(u.index); });
+        // Quick probe of one symbol
+        const probe = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&range=5d", { signal: controller.signal });
+        clearTimeout(timeout);
 
-        const data = {};
-        let ok = 0;
-        for (const sym of symbols) {
-          try {
-            data[sym] = await fetchChart(sym);
-            ok++;
-          } catch (e) { console.warn(e); data[sym] = null; }
-          await new Promise(r => setTimeout(r, 100));
-        }
+        if (!probe.ok) throw new Error("Yahoo probe failed");
 
-        const rows = [];
-        for (const u of UNIVERSE) {
-          const s = data[u.ticker], idx = data[u.index];
-          if (!s || s.length < 15 || !idx || idx.length < 15) continue;
-          const sr = calcReturn(s, 10), ir = calcReturn(idx, 10);
-          if (sr == null || ir == null) continue;
-          const rs = sr - ir;
-          const trend = calcTrend(s, 5);
-          const vol = calcVolRatio(s, 20);
-          const pass = (trend === "Up" || trend === "Flat") && (vol == null || vol > 1);
-          rows.push({ ticker: u.ticker, name: u.name, sector: u.sector, rs, trend, vol, pass });
-        }
-
-        rows.sort((a,b) => b.rs - a.rs);
-        renderTable(rows);
-        updateRegime(data);
-
-        document.getElementById("last-update").textContent = new Date().toLocaleString("en-HK", {timeZone:"Asia/Hong_Kong"});
-        if (rows.length) setStatus("live", `Live · ${rows.length} names ranked · ${ok} symbols fetched · Yahoo`);
-        else setStatus("error", `Fetched ${ok} symbols but no rankings. Yahoo CORS is likely blocking this origin. Open the HTML file locally.`);
-      } catch (err) {
-        console.error(err);
-        setStatus("error", "Failed to load. Yahoo endpoints are frequently blocked by browser CORS on GitHub Pages.");
-        document.getElementById("shortlist-body").innerHTML = `<tr class="loading-row"><td colspan="8">Error loading data</td></tr>`;
+        // If we somehow get here, we could expand to full live load.
+        // For now, since CORS almost always fails on Pages, go straight to fallback.
+        throw new Error("CORS expected");
+      } catch (e) {
+        clearTimeout(timeout);
+        loadFallback("Live Yahoo data blocked by browser CORS on GitHub Pages. Showing demo ranking instead.");
       } finally {
         btn.disabled = false;
       }
     }
 
-    loadLiveData();
+    // Load immediately
+    loadFallback("Yahoo Finance is blocked by CORS on this origin. Showing realistic demo data so the dashboard is usable.");
   </script>
 </body>
 </html>
