@@ -175,18 +175,20 @@ def main():
             rs = stock_ret - index_ret
             trend = calc_trend(series, 5)
             vol = calc_vol_ratio(series, 20)
+            last_close = series[-1]["close"]
             pass_filter = (trend in ("Up", "Flat")) and (vol is None or vol > 1.0)
 
             rows.append({
                 "ticker": ticker,
                 "name": name,
                 "sector": sector,
+                "last_close": round(last_close, 2),
                 "rs": round(rs, 2),
                 "trend": trend,
                 "vol": round(vol, 2) if vol is not None else None,
                 "pass": pass_filter,
             })
-            print(f"  {ticker}: RS {rs:+.1f}%")
+            print(f"  {ticker}: {last_close:.2f}  RS {rs:+.1f}%")
         except Exception as e:
             print(f"  {ticker}: FAIL ({e})")
         time.sleep(0.35)

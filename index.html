@@ -16,9 +16,9 @@
     header .badge { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 600; }
     .status-bar { display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; align-items: center; }
     .status-bar strong { color: var(--text); }
-    main { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+    main { max-width: 1480px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
     .grid { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; }
-    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .card-header { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .card-header h2 { font-size: 0.95rem; font-weight: 600; }
@@ -81,11 +81,19 @@
           <table>
             <thead>
               <tr>
-                <th>#</th><th>Ticker</th><th>Name</th><th>Sector</th><th>10D RS</th><th>5D Trend</th><th>Vol vs Avg</th><th>Status</th>
+                <th>#</th>
+                <th>Ticker</th>
+                <th>Name</th>
+                <th>Sector</th>
+                <th>Last Close</th>
+                <th>10D RS</th>
+                <th>5D Trend</th>
+                <th>Vol vs Avg</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="shortlist-body">
-              <tr class="loading-row"><td colspan="8">Loading…</td></tr>
+              <tr class="loading-row"><td colspan="9">Loading…</td></tr>
             </tbody>
           </table>
         </div>
@@ -114,7 +122,7 @@
               <li><span>Exit Rank</span><span>Top 12</span></li>
               <li><span>Time Stop</span><span>6 weeks</span></li>
               <li><span>Weighting</span><span>Equal</span></li>
-              <li><span>Vol Filter</span><span>> 20D avg</span></li>
+              <li><span>Vol Filter</span><span>&gt; 20D avg</span></li>
             </ul>
           </div>
         </div>
@@ -122,41 +130,39 @@
     </div>
 
     <div class="note">
-      <strong>Research list only.</strong> Data is refreshed by a GitHub Action (weekdays ~09:00 HKT) that pulls Yahoo Finance server-side and writes <code>data/latest.json</code>. If that file is missing, a demo ranking is shown.
+      <strong>Research list only.</strong> Data is refreshed by a GitHub Action (weekdays ~09:00 HKT) that pulls Yahoo Finance server-side and writes <code>data/latest.json</code>. Last Close is the most recent daily close.
     </div>
   </main>
 
   <footer>RS Momentum Dashboard · Core Futures universe · Not financial advice</footer>
 
   <script>
-    // Demo fallback (used only when data/latest.json is not yet available)
     const FALLBACK = [
-      { ticker: "NVDA", name: "NVIDIA", sector: "Tech", rs: 9.4, trend: "Up", vol: 1.7, pass: true },
-      { ticker: "AVGO", name: "Broadcom", sector: "Tech", rs: 7.1, trend: "Up", vol: 1.4, pass: true },
-      { ticker: "META", name: "Meta Platforms", sector: "Comm", rs: 6.3, trend: "Up", vol: 1.3, pass: true },
-      { ticker: "0700.HK", name: "Tencent", sector: "Comm", rs: 5.8, trend: "Up", vol: 1.5, pass: true },
-      { ticker: "TSLA", name: "Tesla", sector: "Auto", rs: 5.2, trend: "Up", vol: 1.9, pass: true },
-      { ticker: "1211.HK", name: "BYD", sector: "Auto", rs: 4.9, trend: "Up", vol: 1.6, pass: true },
-      { ticker: "AMD", name: "AMD", sector: "Tech", rs: 4.6, trend: "Up", vol: 1.4, pass: true },
-      { ticker: "D05.SI", name: "DBS", sector: "Financials", rs: 4.1, trend: "Up", vol: 1.2, pass: true },
-      { ticker: "LLY", name: "Eli Lilly", sector: "Health", rs: 3.8, trend: "Up", vol: 1.1, pass: true },
-      { ticker: "1810.HK", name: "Xiaomi", sector: "Tech", rs: 3.5, trend: "Up", vol: 1.3, pass: true },
-      { ticker: "JPM", name: "JPMorgan", sector: "Financials", rs: 3.2, trend: "Up", vol: 1.0, pass: true },
-      { ticker: "3690.HK", name: "Meituan", sector: "Consumer", rs: 2.9, trend: "Flat", vol: 1.4, pass: true },
-      { ticker: "O39.SI", name: "OCBC", sector: "Financials", rs: 2.7, trend: "Up", vol: 1.1, pass: true },
-      { ticker: "AMZN", name: "Amazon", sector: "Consumer", rs: 2.4, trend: "Up", vol: 0.9, pass: false },
-      { ticker: "0388.HK", name: "HKEX", sector: "Financials", rs: 2.1, trend: "Up", vol: 1.2, pass: true },
-      { ticker: "U11.SI", name: "UOB", sector: "Financials", rs: 1.9, trend: "Flat", vol: 1.0, pass: true },
-      { ticker: "MSFT", name: "Microsoft", sector: "Tech", rs: 1.6, trend: "Up", vol: 0.8, pass: false },
-      { ticker: "AAPL", name: "Apple", sector: "Tech", rs: 1.3, trend: "Flat", vol: 0.9, pass: false },
-      { ticker: "GOOGL", name: "Alphabet", sector: "Comm", rs: 1.1, trend: "Up", vol: 1.0, pass: true },
-      { ticker: "Z74.SI", name: "Singtel", sector: "Comm", rs: 0.8, trend: "Flat", vol: 1.1, pass: true }
+      { ticker: "NVDA", name: "NVIDIA", sector: "Tech", last_close: 150.5, rs: 9.4, trend: "Up", vol: 1.7, pass: true },
+      { ticker: "AVGO", name: "Broadcom", sector: "Tech", last_close: 312.3, rs: 7.1, trend: "Up", vol: 1.4, pass: true },
+      { ticker: "META", name: "Meta Platforms", sector: "Comm", last_close: 629.0, rs: 6.3, trend: "Up", vol: 1.3, pass: true },
+      { ticker: "0700.HK", name: "Tencent", sector: "Comm", last_close: 412.0, rs: 5.8, trend: "Up", vol: 1.5, pass: true },
+      { ticker: "TSLA", name: "Tesla", sector: "Auto", last_close: 400.0, rs: 5.2, trend: "Up", vol: 1.9, pass: true },
+      { ticker: "1211.HK", name: "BYD", sector: "Auto", last_close: 285.0, rs: 4.9, trend: "Up", vol: 1.6, pass: true },
+      { ticker: "AMD", name: "AMD", sector: "Tech", last_close: 142.0, rs: 4.6, trend: "Up", vol: 1.4, pass: true },
+      { ticker: "D05.SI", name: "DBS", sector: "Financials", last_close: 42.5, rs: 4.1, trend: "Up", vol: 1.2, pass: true },
+      { ticker: "LLY", name: "Eli Lilly", sector: "Health", last_close: 1392.0, rs: 3.8, trend: "Up", vol: 1.1, pass: true },
+      { ticker: "1810.HK", name: "Xiaomi", sector: "Tech", last_close: 28.4, rs: 3.5, trend: "Up", vol: 1.3, pass: true }
     ];
 
     function setStatus(type, msg) {
       const el = document.getElementById("status-banner");
       el.className = "status-banner status-" + type;
       el.textContent = msg;
+    }
+
+    function formatPrice(p, ticker) {
+      if (p == null) return "—";
+      // HK / SI names often need more decimals or different style
+      if (ticker && (ticker.endsWith(".HK") || ticker.endsWith(".SI"))) {
+        return p < 10 ? p.toFixed(3) : p.toFixed(2);
+      }
+      return p >= 1000 ? p.toLocaleString("en-US", {maximumFractionDigits: 2}) : p.toFixed(2);
     }
 
     function renderTable(rows) {
@@ -169,7 +175,17 @@
         const voC = r.vol != null && r.vol > 1 ? "positive" : "negative";
         const tag = r.pass ? '<span class="tag tag-pass">Eligible</span>' : '<span class="tag tag-fail">Filtered</span>';
         const volStr = r.vol != null ? r.vol.toFixed(1) + "x" : "—";
-        tr.innerHTML = `<td class="rank">${i+1}</td><td><strong>${r.ticker}</strong></td><td>${r.name}</td><td><span class="tag tag-sector">${r.sector}</span></td><td class="${rsC}">${r.rs > 0 ? "+" : ""}${Number(r.rs).toFixed(1)}%</td><td class="${trC}">${r.trend}</td><td class="${voC}">${volStr}</td><td>${tag}</td>`;
+        const price = formatPrice(r.last_close, r.ticker);
+        tr.innerHTML = `
+          <td class="rank">${i+1}</td>
+          <td><strong>${r.ticker}</strong></td>
+          <td>${r.name}</td>
+          <td><span class="tag tag-sector">${r.sector}</span></td>
+          <td>${price}</td>
+          <td class="${rsC}">${r.rs > 0 ? "+" : ""}${Number(r.rs).toFixed(1)}%</td>
+          <td class="${trC}">${r.trend}</td>
+          <td class="${voC}">${volStr}</td>
+          <td>${tag}</td>`;
         tbody.appendChild(tr);
       });
     }
@@ -209,7 +225,6 @@
       setStatus("loading", "Loading rankings…");
 
       try {
-        // Prefer the JSON produced by the GitHub Action
         const res = await fetch("data/latest.json?t=" + Date.now());
         if (!res.ok) throw new Error("data/latest.json not found");
         const payload = await res.json();
@@ -223,10 +238,10 @@
         document.getElementById("last-update").textContent =
           updated.toLocaleString("en-HK", { timeZone: "Asia/Hong_Kong" });
 
-        setStatus("live", `Live data · ${payload.count || payload.rows.length} names · updated by GitHub Action`);
+        setStatus("live", `Live data · ${payload.count || payload.rows.length} names · last closes included`);
       } catch (e) {
         console.warn(e);
-        loadFallback("Live data file not available yet. Run the ‘Update RS Data’ Action (or wait for the weekday schedule). Showing demo ranking.");
+        loadFallback("Live data file not available. Showing demo ranking.");
       } finally {
         btn.disabled = false;
       }
