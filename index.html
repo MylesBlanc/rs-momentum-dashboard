@@ -64,7 +64,7 @@
       <span>Regime: <strong id="regime-status">—</strong></span>
       <span>Last update: <strong id="last-update">—</strong></span>
       <span>Universe: <strong>SPX + HSI + STI</strong></span>
-      <button class="refresh-btn" id="refresh-btn" onclick="loadLiveData()">Refresh</button>
+      <button class="refresh-btn" id="refresh-btn" onclick="loadData()">Refresh</button>
     </div>
   </header>
 
@@ -122,14 +122,14 @@
     </div>
 
     <div class="note">
-      <strong>Research list only.</strong> Yahoo Finance is blocked by browser CORS on GitHub Pages, so the dashboard falls back to realistic demo data when live fetch fails. The ranking logic and filters still match the locked v1 rules.
+      <strong>Research list only.</strong> Data is refreshed by a GitHub Action (weekdays ~09:00 HKT) that pulls Yahoo Finance server-side and writes <code>data/latest.json</code>. If that file is missing, a demo ranking is shown.
     </div>
   </main>
 
   <footer>RS Momentum Dashboard · Core Futures universe · Not financial advice</footer>
 
   <script>
-    // Realistic fallback data (used when Yahoo is blocked)
+    // Demo fallback (used only when data/latest.json is not yet available)
     const FALLBACK = [
       { ticker: "NVDA", name: "NVIDIA", sector: "Tech", rs: 9.4, trend: "Up", vol: 1.7, pass: true },
       { ticker: "AVGO", name: "Broadcom", sector: "Tech", rs: 7.1, trend: "Up", vol: 1.4, pass: true },
@@ -150,12 +150,7 @@
       { ticker: "MSFT", name: "Microsoft", sector: "Tech", rs: 1.6, trend: "Up", vol: 0.8, pass: false },
       { ticker: "AAPL", name: "Apple", sector: "Tech", rs: 1.3, trend: "Flat", vol: 0.9, pass: false },
       { ticker: "GOOGL", name: "Alphabet", sector: "Comm", rs: 1.1, trend: "Up", vol: 1.0, pass: true },
-      { ticker: "Z74.SI", name: "Singtel", sector: "Comm", rs: 0.8, trend: "Flat", vol: 1.1, pass: true },
-      { ticker: "9988.HK", name: "Alibaba", sector: "Consumer", rs: 0.5, trend: "Down", vol: 1.3, pass: false },
-      { ticker: "NFLX", name: "Netflix", sector: "Comm", rs: 0.3, trend: "Up", vol: 1.2, pass: true },
-      { ticker: "CAT", name: "Caterpillar", sector: "Industrials", rs: -0.2, trend: "Flat", vol: 0.9, pass: false },
-      { ticker: "XOM", name: "Exxon Mobil", sector: "Energy", rs: -0.6, trend: "Down", vol: 1.0, pass: false },
-      { ticker: "0883.HK", name: "CNOOC", sector: "Energy", rs: -1.1, trend: "Down", vol: 1.1, pass: false }
+      { ticker: "Z74.SI", name: "Singtel", sector: "Comm", rs: 0.8, trend: "Flat", vol: 1.1, pass: true }
     ];
 
     function setStatus(type, msg) {
@@ -173,61 +168,71 @@
         const trC = r.trend === "Up" ? "positive" : (r.trend === "Down" ? "negative" : "");
         const voC = r.vol != null && r.vol > 1 ? "positive" : "negative";
         const tag = r.pass ? '<span class="tag tag-pass">Eligible</span>' : '<span class="tag tag-fail">Filtered</span>';
-        tr.innerHTML = `<td class="rank">${i+1}</td><td><strong>${r.ticker}</strong></td><td>${r.name}</td><td><span class="tag tag-sector">${r.sector}</span></td><td class="${rsC}">${r.rs > 0 ? "+" : ""}${r.rs.toFixed(1)}%</td><td class="${trC}">${r.trend}</td><td class="${voC}">${r.vol.toFixed(1)}x</td><td>${tag}</td>`;
+        const volStr = r.vol != null ? r.vol.toFixed(1) + "x" : "—";
+        tr.innerHTML = `<td class="rank">${i+1}</td><td><strong>${r.ticker}</strong></td><td>${r.name}</td><td><span class="tag tag-sector">${r.sector}</span></td><td class="${rsC}">${r.rs > 0 ? "+" : ""}${Number(r.rs).toFixed(1)}%</td><td class="${trC}">${r.trend}</td><td class="${voC}">${volStr}</td><td>${tag}</td>`;
         tbody.appendChild(tr);
       });
     }
 
-    function setDemoRegime() {
-      document.getElementById("reg-equity").textContent = "Risk-On";
-      document.getElementById("reg-equity").className = "regime-value regime-on";
-      document.getElementById("reg-rates").textContent = "Neutral";
-      document.getElementById("reg-rates").className = "regime-value regime-neutral";
-      document.getElementById("reg-usd").textContent = "Neutral";
-      document.getElementById("reg-usd").className = "regime-value regime-neutral";
-      document.getElementById("reg-overall").textContent = "ALLOW LONGS";
-      document.getElementById("reg-overall").className = "regime-value regime-on";
-      document.getElementById("regime-status").textContent = "Risk-On";
-      document.getElementById("regime-status").className = "regime-on";
+    function applyRegime(regime) {
+      const map = {
+        "Risk-On": "regime-on", "Risk-Off": "regime-off", "Neutral": "regime-neutral",
+        "Tightening": "regime-off", "Easing": "regime-on",
+        "Strong": "regime-off", "Weak": "regime-on",
+        "ALLOW LONGS": "regime-on", "CAUTION / NO NEW": "regime-off", "NEUTRAL": "regime-neutral"
+      };
+      const set = (id, val) => {
+        const el = document.getElementById(id);
+        el.textContent = val;
+        el.className = "regime-value " + (map[val] || "regime-neutral");
+      };
+      set("reg-equity", regime.equity || "Neutral");
+      set("reg-rates", regime.rates || "Neutral");
+      set("reg-usd", regime.usd || "Neutral");
+      set("reg-overall", regime.overall || "NEUTRAL");
+      const overall = regime.overall || "NEUTRAL";
+      document.getElementById("regime-status").textContent =
+        overall.includes("ALLOW") ? "Risk-On" : (overall.includes("CAUTION") ? "Risk-Off" : "Neutral");
+      document.getElementById("regime-status").className = map[overall] || "regime-neutral";
     }
 
     function loadFallback(reason) {
       renderTable(FALLBACK);
-      setDemoRegime();
+      applyRegime({ equity: "Risk-On", rates: "Neutral", usd: "Neutral", overall: "ALLOW LONGS" });
       document.getElementById("last-update").textContent = new Date().toLocaleString("en-HK", {timeZone:"Asia/Hong_Kong"}) + " (demo)";
-      setStatus("demo", reason || "Yahoo blocked by CORS — showing realistic demo data. Ranking logic is still the locked v1 rules.");
+      setStatus("demo", reason || "No live data file yet — showing demo ranking.");
     }
 
-    // Try live Yahoo first; fall back automatically
-    async function loadLiveData() {
+    async function loadData() {
       const btn = document.getElementById("refresh-btn");
       btn.disabled = true;
-      setStatus("loading", "Attempting live Yahoo Finance data…");
-
-      // Very short timeout – we already know CORS fails on github.io
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 2500);
+      setStatus("loading", "Loading rankings…");
 
       try {
-        // Quick probe of one symbol
-        const probe = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&range=5d", { signal: controller.signal });
-        clearTimeout(timeout);
+        // Prefer the JSON produced by the GitHub Action
+        const res = await fetch("data/latest.json?t=" + Date.now());
+        if (!res.ok) throw new Error("data/latest.json not found");
+        const payload = await res.json();
 
-        if (!probe.ok) throw new Error("Yahoo probe failed");
+        if (!payload.rows || !payload.rows.length) throw new Error("empty rows");
 
-        // If we somehow get here, we could expand to full live load.
-        // For now, since CORS almost always fails on Pages, go straight to fallback.
-        throw new Error("CORS expected");
+        renderTable(payload.rows);
+        applyRegime(payload.regime || {});
+
+        const updated = payload.updated ? new Date(payload.updated) : new Date();
+        document.getElementById("last-update").textContent =
+          updated.toLocaleString("en-HK", { timeZone: "Asia/Hong_Kong" });
+
+        setStatus("live", `Live data · ${payload.count || payload.rows.length} names · updated by GitHub Action`);
       } catch (e) {
-        clearTimeout(timeout);
-        loadFallback("Live Yahoo data blocked by browser CORS on GitHub Pages. Showing demo ranking instead.");
+        console.warn(e);
+        loadFallback("Live data file not available yet. Run the ‘Update RS Data’ Action (or wait for the weekday schedule). Showing demo ranking.");
       } finally {
         btn.disabled = false;
       }
     }
 
-    // Load immediately
-    loadFallback("Yahoo Finance is blocked by CORS on this origin. Showing realistic demo data so the dashboard is usable.");
+    loadData();
   </script>
 </body>
 </html>
