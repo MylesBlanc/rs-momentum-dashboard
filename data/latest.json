@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T07:09:58.100113+00:00",
+  "updated": "2026-12-23T06:43:45.806818+00:00",
   "source": "Yahoo Finance via GitHub Action",
   "count": 134,
   "universe_size": 136,
@@ -27,7 +27,17 @@
       "last_close": 120.98,
       "rs": 25.86,
       "trend": "Up",
-      "vol": 0.66,
+      "vol": 0.67,
+      "pass": false
+    },
+    {
+      "ticker": "0175.HK",
+      "name": "Geely Auto",
+      "sector": "Auto",
+      "last_close": 14.48,
+      "rs": 18.97,
+      "trend": "Up",
+      "vol": 0.71,
       "pass": false
     },
     {
@@ -37,18 +47,8 @@
       "last_close": 131.5,
       "rs": 17.1,
       "trend": "Up",
-      "vol": 1.07,
+      "vol": 1.1,
       "pass": true
-    },
-    {
-      "ticker": "0175.HK",
-      "name": "Geely Auto",
-      "sector": "Auto",
-      "last_close": 14.22,
-      "rs": 17.04,
-      "trend": "Down",
-      "vol": 0.56,
-      "pass": false
     },
     {
       "ticker": "AMD",
@@ -64,30 +64,30 @@
       "ticker": "U96.SI",
       "name": "Sembcorp Industries",
       "sector": "Utilities",
-      "last_close": 6.41,
-      "rs": 15.06,
+      "last_close": 6.39,
+      "rs": 16.0,
+      "trend": "Up",
+      "vol": 0.29,
+      "pass": false
+    },
+    {
+      "ticker": "6862.HK",
+      "name": "Haidilao",
+      "sector": "Consumer",
+      "last_close": 10.69,
+      "rs": 13.21,
+      "trend": "Up",
+      "vol": 0.88,
+      "pass": false
+    },
+    {
+      "ticker": "2269.HK",
+      "name": "Wuxi Biologics",
+      "sector": "Health",
+      "last_close": 50.5,
+      "rs": 10.15,
       "trend": "Up",
       "vol": 0.58,
-      "pass": false
-    },
-    {
-      "ticker": "G13.SI",
-      "name": "Genting Singapore",
-      "sector": "Consumer",
-      "last_close": 0.55,
-      "rs": 10.92,
-      "trend": "Up",
-      "vol": 0.66,
-      "pass": false
-    },
-    {
-      "ticker": "C6L.SI",
-      "name": "Singapore Airlines",
-      "sector": "Consumer",
-      "last_close": 6.81,
-      "rs": 9.4,
-      "trend": "Flat",
-      "vol": 0.1,
       "pass": false
     },
     {
@@ -101,44 +101,54 @@
       "pass": false
     },
     {
-      "ticker": "2382.HK",
-      "name": "Sunny Optical",
-      "sector": "Tech",
-      "last_close": 67.8,
-      "rs": 8.88,
-      "trend": "Up",
-      "vol": 0.39,
-      "pass": false
-    },
-    {
-      "ticker": "V03.SI",
-      "name": "Venture Corporation",
-      "sector": "Tech",
-      "last_close": 14.64,
-      "rs": 8.47,
-      "trend": "Up",
-      "vol": 0.23,
-      "pass": false
-    },
-    {
-      "ticker": "6862.HK",
-      "name": "Haidilao",
+      "ticker": "C6L.SI",
+      "name": "Singapore Airlines",
       "sector": "Consumer",
-      "last_close": 10.46,
-      "rs": 8.01,
-      "trend": "Up",
-      "vol": 1.01,
-      "pass": true
+      "last_close": 6.71,
+      "rs": 9.1,
+      "trend": "Down",
+      "vol": 0.14,
+      "pass": false
     },
     {
-      "ticker": "2269.HK",
-      "name": "Wuxi Biologics",
-      "sector": "Health",
-      "last_close": 50.5,
-      "rs": 7.35,
+      "ticker": "N2IU.SI",
+      "name": "Mapletree Pan Asia",
+      "sector": "REIT",
+      "last_close": 1.13,
+      "rs": 8.71,
       "trend": "Up",
-      "vol": 1.23,
-      "pass": true
+      "vol": 0.31,
+      "pass": false
+    },
+    {
+      "ticker": "A17U.SI",
+      "name": "CapitaLand Ascendas REIT",
+      "sector": "REIT",
+      "last_close": 2.13,
+      "rs": 8.02,
+      "trend": "Up",
+      "vol": 0.1,
+      "pass": false
+    },
+    {
+      "ticker": "G13.SI",
+      "name": "Genting Singapore",
+      "sector": "Consumer",
+      "last_close": 0.54,
+      "rs": 7.95,
+      "trend": "Up",
+      "vol": 0.16,
+      "pass": false
+    },
+    {
+      "ticker": "ME8U.SI",
+      "name": "Mapletree Industrial",
+      "sector": "REIT",
+      "last_close": 1.66,
+      "rs": 7.5,
+      "trend": "Up",
+      "vol": 0.15,
+      "pass": false
     },
     {
       "ticker": "TXN",
@@ -151,123 +161,143 @@
       "pass": false
     },
     {
-      "ticker": "NVDA",
-      "name": "NVIDIA",
-      "sector": "Tech",
-      "last_close": 141.44,
-      "rs": 6.32,
-      "trend": "Up",
-      "vol": 0.71,
-      "pass": false
-    },
-    {
-      "ticker": "3988.HK",
-      "name": "Bank of China",
-      "sector": "Financials",
-      "last_close": 5.97,
-      "rs": 6.17,
-      "trend": "Up",
-      "vol": 0.6,
-      "pass": false
-    },
-    {
-      "ticker": "AJBU.SI",
-      "name": "Keppel DC REIT",
-      "sector": "REIT",
-      "last_close": 2.05,
-      "rs": 6.01,
-      "trend": "Flat",
-      "vol": 0.22,
-      "pass": false
-    },
-    {
-      "ticker": "Z74.SI",
-      "name": "Singtel",
-      "sector": "Comm",
-      "last_close": 4.25,
-      "rs": 5.9,
-      "trend": "Flat",
-      "vol": 0.23,
-      "pass": false
-    },
-    {
-      "ticker": "A17U.SI",
-      "name": "CapitaLand Ascendas REIT",
-      "sector": "REIT",
-      "last_close": 2.13,
-      "rs": 5.89,
-      "trend": "Up",
-      "vol": 0.18,
-      "pass": false
-    },
-    {
       "ticker": "S58.SI",
       "name": "SATS",
       "sector": "Consumer",
       "last_close": 3.6,
-      "rs": 5.85,
-      "trend": "Down",
-      "vol": 0.54,
+      "rs": 7.14,
+      "trend": "Up",
+      "vol": 0.2,
       "pass": false
     },
     {
-      "ticker": "N2IU.SI",
-      "name": "Mapletree Pan Asia",
-      "sector": "REIT",
-      "last_close": 1.12,
-      "rs": 5.75,
+      "ticker": "V03.SI",
+      "name": "Venture Corporation",
+      "sector": "Tech",
+      "last_close": 14.44,
+      "rs": 6.98,
       "trend": "Up",
-      "vol": 0.44,
-      "pass": false
-    },
-    {
-      "ticker": "S63.SI",
-      "name": "ST Engineering",
-      "sector": "Industrials",
-      "last_close": 9.25,
-      "rs": 5.66,
-      "trend": "Up",
-      "vol": 0.34,
-      "pass": false
-    },
-    {
-      "ticker": "0939.HK",
-      "name": "CCB",
-      "sector": "Financials",
-      "last_close": 10.22,
-      "rs": 5.61,
-      "trend": "Up",
-      "vol": 0.46,
+      "vol": 0.15,
       "pass": false
     },
     {
       "ticker": "BN4.SI",
       "name": "Keppel",
       "sector": "Conglomerate",
-      "last_close": 8.71,
-      "rs": 5.59,
+      "last_close": 8.72,
+      "rs": 6.42,
       "trend": "Up",
-      "vol": 0.19,
+      "vol": 0.12,
       "pass": false
     },
     {
-      "ticker": "ME8U.SI",
-      "name": "Mapletree Industrial",
-      "sector": "REIT",
-      "last_close": 1.64,
-      "rs": 5.5,
+      "ticker": "3988.HK",
+      "name": "Bank of China",
+      "sector": "Financials",
+      "last_close": 6.05,
+      "rs": 6.4,
       "trend": "Up",
-      "vol": 0.32,
+      "vol": 0.49,
+      "pass": false
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Tech",
+      "last_close": 141.44,
+      "rs": 6.32,
+      "trend": "Up",
+      "vol": 0.72,
+      "pass": false
+    },
+    {
+      "ticker": "M44U.SI",
+      "name": "Mapletree Logistics",
+      "sector": "REIT",
+      "last_close": 1.01,
+      "rs": 6.16,
+      "trend": "Up",
+      "vol": 0.28,
+      "pass": false
+    },
+    {
+      "ticker": "AJBU.SI",
+      "name": "Keppel DC REIT",
+      "sector": "REIT",
+      "last_close": 2.06,
+      "rs": 6.1,
+      "trend": "Up",
+      "vol": 0.26,
+      "pass": false
+    },
+    {
+      "ticker": "0939.HK",
+      "name": "CCB",
+      "sector": "Financials",
+      "last_close": 10.42,
+      "rs": 6.01,
+      "trend": "Up",
+      "vol": 0.62,
       "pass": false
     },
     {
       "ticker": "1398.HK",
       "name": "ICBC",
       "sector": "Financials",
-      "last_close": 7.86,
-      "rs": 5.34,
+      "last_close": 7.97,
+      "rs": 5.98,
       "trend": "Up",
-      "vol": 0.69,
+      "vol": 0.61,
+      "pass": false
+    },
+    {
+      "ticker": "C38U.SI",
+      "name": "CapitaLand Integrated",
+      "sector": "REIT",
+      "last_close": 2.26,
+      "rs": 5.82,
+      "trend": "Up",
+      "vol": 0.33,
+      "pass": false
+    },
+    {
+      "ticker": "S63.SI",
+      "name": "ST Engineering",
+      "sector": "Industrials",
+      "last_close": 9.23,
+      "rs": 5.77,
+      "trend": "Up",
+      "vol": 0.19,
+      "pass": false
+    },
+    {
+      "ticker": "1211.HK",
+      "name": "BYD",
+      "sector": "Auto",
+      "last_close": 56.6,
+      "rs": 5.68,
+      "trend": "Up",
+      "vol": 0.33,
+      "pass": false
+    },
+    {
+      "ticker": "J69U.SI",
+      "name": "Frasers Centrepoint",
+      "sector": "REIT",
+      "last_close": 2.1,
+      "rs": 5.54,
+      "trend": "Flat",
+      "vol": 0.2,
+      "pass": false
+    },
+    {
+      "ticker": "T82U.SI",
+      "name": "Suntec REIT",
+      "sector": "REIT",
+      "last_close": 1.26,
+      "rs": 5.54,
+      "trend": "Up",
+      "vol": 0.46,
       "pass": false
     },
     {
@@ -277,27 +307,37 @@
       "last_close": 63.07,
       "rs": 5.18,
       "trend": "Up",
-      "vol": 1.05,
+      "vol": 1.06,
       "pass": true
     },
     {
-      "ticker": "F34.SI",
-      "name": "Wilmar",
+      "ticker": "3690.HK",
+      "name": "Meituan",
       "sector": "Consumer",
-      "last_close": 2.83,
-      "rs": 5.16,
-      "trend": "Flat",
-      "vol": 0.33,
+      "last_close": 70.7,
+      "rs": 5.0,
+      "trend": "Up",
+      "vol": 0.7,
       "pass": false
     },
     {
-      "ticker": "J69U.SI",
-      "name": "Frasers Centrepoint",
-      "sector": "REIT",
-      "last_close": 2.1,
-      "rs": 4.94,
+      "ticker": "BS6.SI",
+      "name": "Yangzijiang",
+      "sector": "Industrials",
+      "last_close": 4.49,
+      "rs": 4.91,
       "trend": "Up",
-      "vol": 0.26,
+      "vol": 0.27,
+      "pass": false
+    },
+    {
+      "ticker": "CC3.SI",
+      "name": "StarHub",
+      "sector": "Comm",
+      "last_close": 1.19,
+      "rs": 4.81,
+      "trend": "Flat",
+      "vol": 0.22,
       "pass": false
     },
     {
@@ -321,6 +361,26 @@
       "pass": false
     },
     {
+      "ticker": "F34.SI",
+      "name": "Wilmar",
+      "sector": "Consumer",
+      "last_close": 2.82,
+      "rs": 4.54,
+      "trend": "Flat",
+      "vol": 0.3,
+      "pass": false
+    },
+    {
+      "ticker": "2382.HK",
+      "name": "Sunny Optical",
+      "sector": "Tech",
+      "last_close": 65.0,
+      "rs": 4.21,
+      "trend": "Down",
+      "vol": 0.79,
+      "pass": false
+    },
+    {
       "ticker": "QCOM",
       "name": "Qualcomm",
       "sector": "Tech",
@@ -331,23 +391,13 @@
       "pass": false
     },
     {
-      "ticker": "BS6.SI",
-      "name": "Yangzijiang",
-      "sector": "Industrials",
-      "last_close": 4.47,
-      "rs": 4.13,
-      "trend": "Down",
-      "vol": 0.41,
-      "pass": false
-    },
-    {
-      "ticker": "C38U.SI",
-      "name": "CapitaLand Integrated",
-      "sector": "REIT",
-      "last_close": 2.26,
-      "rs": 3.89,
-      "trend": "Up",
-      "vol": 0.41,
+      "ticker": "Z74.SI",
+      "name": "Singtel",
+      "sector": "Comm",
+      "last_close": 4.24,
+      "rs": 4.05,
+      "trend": "Flat",
+      "vol": 0.15,
       "pass": false
     },
     {
@@ -357,17 +407,27 @@
       "last_close": 269.62,
       "rs": 3.87,
       "trend": "Up",
-      "vol": 0.91,
+      "vol": 0.93,
       "pass": false
     },
     {
-      "ticker": "CC3.SI",
-      "name": "StarHub",
-      "sector": "Comm",
-      "last_close": 1.19,
-      "rs": 3.84,
-      "trend": "Down",
-      "vol": 0.73,
+      "ticker": "C09.SI",
+      "name": "City Developments",
+      "sector": "REIT",
+      "last_close": 6.27,
+      "rs": 3.74,
+      "trend": "Up",
+      "vol": 0.25,
+      "pass": false
+    },
+    {
+      "ticker": "BUOU.SI",
+      "name": "Frasers Logistics",
+      "sector": "REIT",
+      "last_close": 0.79,
+      "rs": 3.73,
+      "trend": "Up",
+      "vol": 0.12,
       "pass": false
     },
     {
@@ -381,34 +441,14 @@
       "pass": true
     },
     {
-      "ticker": "M44U.SI",
-      "name": "Mapletree Logistics",
-      "sector": "REIT",
-      "last_close": 1.0,
-      "rs": 3.5,
+      "ticker": "0700.HK",
+      "name": "Tencent",
+      "sector": "Comm",
+      "last_close": 360.0,
+      "rs": 3.36,
       "trend": "Up",
-      "vol": 0.18,
-      "pass": false
-    },
-    {
-      "ticker": "9CI.SI",
-      "name": "CapitaLand Ascott Trust",
-      "sector": "REIT",
-      "last_close": 2.23,
-      "rs": 3.45,
-      "trend": "Up",
-      "vol": 0.34,
-      "pass": false
-    },
-    {
-      "ticker": "1211.HK",
-      "name": "BYD",
-      "sector": "Auto",
-      "last_close": 56.05,
-      "rs": 3.34,
-      "trend": "Down",
-      "vol": 0.35,
-      "pass": false
+      "vol": 1.49,
+      "pass": true
     },
     {
       "ticker": "GE",
@@ -431,33 +471,43 @@
       "pass": false
     },
     {
-      "ticker": "T82U.SI",
-      "name": "Suntec REIT",
+      "ticker": "9CI.SI",
+      "name": "CapitaLand Ascott Trust",
       "sector": "REIT",
-      "last_close": 1.25,
-      "rs": 3.0,
+      "last_close": 2.22,
+      "rs": 3.1,
       "trend": "Up",
-      "vol": 0.48,
+      "vol": 0.29,
       "pass": false
     },
     {
-      "ticker": "3690.HK",
-      "name": "Meituan",
+      "ticker": "U14.SI",
+      "name": "UOL",
+      "sector": "REIT",
+      "last_close": 7.02,
+      "rs": 2.81,
+      "trend": "Up",
+      "vol": 0.18,
+      "pass": false
+    },
+    {
+      "ticker": "2313.HK",
+      "name": "Shenzhou Intl",
       "sector": "Consumer",
-      "last_close": 68.65,
-      "rs": 2.69,
-      "trend": "Down",
-      "vol": 0.25,
+      "last_close": 43.74,
+      "rs": 2.8,
+      "trend": "Up",
+      "vol": 0.3,
       "pass": false
     },
     {
-      "ticker": "C09.SI",
-      "name": "City Developments",
-      "sector": "REIT",
-      "last_close": 6.29,
-      "rs": 2.52,
+      "ticker": "9618.HK",
+      "name": "JD.com",
+      "sector": "Consumer",
+      "last_close": 106.8,
+      "rs": 2.78,
       "trend": "Up",
-      "vol": 0.33,
+      "vol": 0.42,
       "pass": false
     },
     {
@@ -467,57 +517,47 @@
       "last_close": 26.23,
       "rs": 2.5,
       "trend": "Flat",
-      "vol": 0.72,
+      "vol": 0.77,
       "pass": false
     },
     {
-      "ticker": "9618.HK",
-      "name": "JD.com",
-      "sector": "Consumer",
-      "last_close": 103.3,
-      "rs": 2.41,
-      "trend": "Down",
-      "vol": 0.32,
+      "ticker": "J36.SI",
+      "name": "Jardine Matheson",
+      "sector": "Conglomerate",
+      "last_close": 59.6,
+      "rs": 2.48,
+      "trend": "Up",
+      "vol": 0.17,
+      "pass": false
+    },
+    {
+      "ticker": "H78.SI",
+      "name": "Hongkong Land",
+      "sector": "REIT",
+      "last_close": 8.64,
+      "rs": 2.29,
+      "trend": "Up",
+      "vol": 0.19,
       "pass": false
     },
     {
       "ticker": "0883.HK",
       "name": "CNOOC",
       "sector": "Energy",
-      "last_close": 21.54,
-      "rs": 2.37,
+      "last_close": 21.94,
+      "rs": 1.74,
       "trend": "Up",
-      "vol": 1.06,
+      "vol": 2.19,
       "pass": true
     },
     {
-      "ticker": "U14.SI",
-      "name": "UOL",
-      "sector": "REIT",
-      "last_close": 7.04,
-      "rs": 2.01,
-      "trend": "Up",
-      "vol": 0.2,
-      "pass": false
-    },
-    {
-      "ticker": "2313.HK",
-      "name": "Shenzhou Intl",
+      "ticker": "C52.SI",
+      "name": "ComfortDelGro",
       "sector": "Consumer",
-      "last_close": 43.22,
-      "rs": 1.95,
-      "trend": "Down",
-      "vol": 0.57,
-      "pass": false
-    },
-    {
-      "ticker": "BUOU.SI",
-      "name": "Frasers Logistics",
-      "sector": "REIT",
-      "last_close": 0.79,
-      "rs": 1.74,
+      "last_close": 1.2,
+      "rs": 1.46,
       "trend": "Up",
-      "vol": 0.32,
+      "vol": 0.29,
       "pass": false
     },
     {
@@ -541,16 +581,6 @@
       "pass": false
     },
     {
-      "ticker": "0003.HK",
-      "name": "HK & China Gas",
-      "sector": "Utilities",
-      "last_close": 7.14,
-      "rs": 1.29,
-      "trend": "Flat",
-      "vol": 0.26,
-      "pass": false
-    },
-    {
       "ticker": "VZ",
       "name": "Verizon",
       "sector": "Comm",
@@ -564,10 +594,20 @@
       "ticker": "9888.HK",
       "name": "Baidu",
       "sector": "Tech",
-      "last_close": 61.7,
-      "rs": 1.03,
-      "trend": "Down",
-      "vol": 0.23,
+      "last_close": 62.65,
+      "rs": 1.08,
+      "trend": "Up",
+      "vol": 0.31,
+      "pass": false
+    },
+    {
+      "ticker": "0688.HK",
+      "name": "China Overseas",
+      "sector": "REIT",
+      "last_close": 10.9,
+      "rs": 1.0,
+      "trend": "Flat",
+      "vol": 0.64,
       "pass": false
     },
     {
@@ -587,7 +627,17 @@
       "last_close": 429.9,
       "rs": 0.77,
       "trend": "Up",
-      "vol": 0.83,
+      "vol": 0.84,
+      "pass": false
+    },
+    {
+      "ticker": "Y92.SI",
+      "name": "Thai Beverage",
+      "sector": "Consumer",
+      "last_close": 0.41,
+      "rs": 0.69,
+      "trend": "Down",
+      "vol": 0.95,
       "pass": false
     },
     {
@@ -601,14 +651,14 @@
       "pass": false
     },
     {
-      "ticker": "Y92.SI",
-      "name": "Thai Beverage",
-      "sector": "Consumer",
-      "last_close": 0.41,
-      "rs": 0.61,
-      "trend": "Down",
-      "vol": 0.76,
-      "pass": false
+      "ticker": "1109.HK",
+      "name": "China Resources Land",
+      "sector": "REIT",
+      "last_close": 26.88,
+      "rs": 0.54,
+      "trend": "Flat",
+      "vol": 1.04,
+      "pass": true
     },
     {
       "ticker": "DHR",
@@ -621,23 +671,13 @@
       "pass": true
     },
     {
-      "ticker": "J36.SI",
-      "name": "Jardine Matheson",
-      "sector": "Conglomerate",
-      "last_close": 59.33,
-      "rs": 0.35,
+      "ticker": "0003.HK",
+      "name": "HK & China Gas",
+      "sector": "Utilities",
+      "last_close": 7.24,
+      "rs": 0.14,
       "trend": "Up",
-      "vol": 0.21,
-      "pass": false
-    },
-    {
-      "ticker": "0700.HK",
-      "name": "Tencent",
-      "sector": "Comm",
-      "last_close": 344.8,
-      "rs": 0.12,
-      "trend": "Flat",
-      "vol": 0.49,
+      "vol": 0.48,
       "pass": false
     },
     {
@@ -661,63 +701,33 @@
       "pass": false
     },
     {
-      "ticker": "2388.HK",
-      "name": "BOC Hong Kong",
-      "sector": "Financials",
-      "last_close": 44.02,
-      "rs": -0.04,
-      "trend": "Up",
-      "vol": 0.4,
-      "pass": false
-    },
-    {
-      "ticker": "H78.SI",
-      "name": "Hongkong Land",
-      "sector": "REIT",
-      "last_close": 8.6,
-      "rs": -0.05,
-      "trend": "Up",
-      "vol": 0.16,
-      "pass": false
-    },
-    {
-      "ticker": "C52.SI",
-      "name": "ComfortDelGro",
-      "sector": "Consumer",
-      "last_close": 1.2,
-      "rs": -0.23,
-      "trend": "Up",
-      "vol": 0.24,
-      "pass": false
-    },
-    {
-      "ticker": "S68.SI",
-      "name": "Singapore Exchange",
-      "sector": "Financials",
-      "last_close": 20.27,
-      "rs": -0.3,
-      "trend": "Up",
-      "vol": 0.41,
-      "pass": false
-    },
-    {
       "ticker": "1810.HK",
       "name": "Xiaomi",
       "sector": "Tech",
-      "last_close": 24.48,
-      "rs": -0.49,
-      "trend": "Down",
-      "vol": 0.28,
+      "last_close": 24.68,
+      "rs": -0.13,
+      "trend": "Flat",
+      "vol": 0.57,
       "pass": false
     },
     {
-      "ticker": "2020.HK",
-      "name": "ANTA Sports",
-      "sector": "Consumer",
-      "last_close": 79.15,
-      "rs": -0.55,
-      "trend": "Down",
-      "vol": 0.64,
+      "ticker": "2388.HK",
+      "name": "BOC Hong Kong",
+      "sector": "Financials",
+      "last_close": 44.82,
+      "rs": -0.3,
+      "trend": "Up",
+      "vol": 0.66,
+      "pass": false
+    },
+    {
+      "ticker": "U11.SI",
+      "name": "UOB",
+      "sector": "Financials",
+      "last_close": 33.87,
+      "rs": -0.63,
+      "trend": "Flat",
+      "vol": 0.19,
       "pass": false
     },
     {
@@ -741,6 +751,16 @@
       "pass": true
     },
     {
+      "ticker": "S68.SI",
+      "name": "Singapore Exchange",
+      "sector": "Financials",
+      "last_close": 20.21,
+      "rs": -0.89,
+      "trend": "Up",
+      "vol": 0.1,
+      "pass": false
+    },
+    {
       "ticker": "GOOGL",
       "name": "Alphabet",
       "sector": "Comm",
@@ -761,16 +781,6 @@
       "pass": false
     },
     {
-      "ticker": "U11.SI",
-      "name": "UOB",
-      "sector": "Financials",
-      "last_close": 33.92,
-      "rs": -1.05,
-      "trend": "Flat",
-      "vol": 0.27,
-      "pass": false
-    },
-    {
       "ticker": "MS",
       "name": "Morgan Stanley",
       "sector": "Financials",
@@ -778,6 +788,16 @@
       "rs": -1.09,
       "trend": "Up",
       "vol": 0.72,
+      "pass": false
+    },
+    {
+      "ticker": "2318.HK",
+      "name": "Ping An",
+      "sector": "Financials",
+      "last_close": 50.95,
+      "rs": -1.38,
+      "trend": "Up",
+      "vol": 0.83,
       "pass": false
     },
     {
@@ -791,13 +811,23 @@
       "pass": false
     },
     {
+      "ticker": "2020.HK",
+      "name": "ANTA Sports",
+      "sector": "Consumer",
+      "last_close": 79.35,
+      "rs": -1.52,
+      "trend": "Down",
+      "vol": 0.44,
+      "pass": false
+    },
+    {
       "ticker": "MSFT",
       "name": "Microsoft",
       "sector": "Tech",
       "last_close": 458.76,
       "rs": -1.71,
       "trend": "Up",
-      "vol": 0.94,
+      "vol": 0.95,
       "pass": false
     },
     {
@@ -817,37 +847,7 @@
       "last_close": 229.6,
       "rs": -2.04,
       "trend": "Up",
-      "vol": 0.6,
-      "pass": false
-    },
-    {
-      "ticker": "0002.HK",
-      "name": "CLP Holdings",
-      "sector": "Utilities",
-      "last_close": 76.65,
-      "rs": -2.09,
-      "trend": "Down",
-      "vol": 0.26,
-      "pass": false
-    },
-    {
-      "ticker": "1093.HK",
-      "name": "CSPC Pharma",
-      "sector": "Health",
-      "last_close": 8.25,
-      "rs": -2.19,
-      "trend": "Flat",
-      "vol": 0.55,
-      "pass": false
-    },
-    {
-      "ticker": "0688.HK",
-      "name": "China Overseas",
-      "sector": "REIT",
-      "last_close": 10.8,
-      "rs": -2.22,
-      "trend": "Down",
-      "vol": 0.49,
+      "vol": 0.61,
       "pass": false
     },
     {
@@ -861,13 +861,13 @@
       "pass": false
     },
     {
-      "ticker": "2318.HK",
-      "name": "Ping An",
+      "ticker": "O39.SI",
+      "name": "OCBC",
       "sector": "Financials",
-      "last_close": 49.9,
-      "rs": -2.42,
+      "last_close": 24.64,
+      "rs": -2.35,
       "trend": "Flat",
-      "vol": 0.47,
+      "vol": 0.25,
       "pass": false
     },
     {
@@ -878,16 +878,6 @@
       "rs": -2.46,
       "trend": "Flat",
       "vol": 0.82,
-      "pass": false
-    },
-    {
-      "ticker": "1928.HK",
-      "name": "Sands China",
-      "sector": "Consumer",
-      "last_close": 9.75,
-      "rs": -2.6,
-      "trend": "Down",
-      "vol": 0.17,
       "pass": false
     },
     {
@@ -911,23 +901,23 @@
       "pass": false
     },
     {
-      "ticker": "0388.HK",
-      "name": "HKEX",
-      "sector": "Financials",
-      "last_close": 353.4,
-      "rs": -2.64,
-      "trend": "Flat",
-      "vol": 0.25,
+      "ticker": "9988.HK",
+      "name": "Alibaba",
+      "sector": "Consumer",
+      "last_close": 83.7,
+      "rs": -2.66,
+      "trend": "Up",
+      "vol": 0.72,
       "pass": false
     },
     {
-      "ticker": "0992.HK",
-      "name": "Lenovo",
-      "sector": "Tech",
-      "last_close": 18.23,
-      "rs": -3.07,
+      "ticker": "0016.HK",
+      "name": "SHK Properties",
+      "sector": "REIT",
+      "last_close": 105.7,
+      "rs": -2.97,
       "trend": "Up",
-      "vol": 0.46,
+      "vol": 0.3,
       "pass": false
     },
     {
@@ -941,13 +931,13 @@
       "pass": true
     },
     {
-      "ticker": "9988.HK",
-      "name": "Alibaba",
-      "sector": "Consumer",
-      "last_close": 81.75,
-      "rs": -3.29,
-      "trend": "Down",
-      "vol": 0.5,
+      "ticker": "0388.HK",
+      "name": "HKEX",
+      "sector": "Financials",
+      "last_close": 357.0,
+      "rs": -3.25,
+      "trend": "Up",
+      "vol": 0.59,
       "pass": false
     },
     {
@@ -961,13 +951,33 @@
       "pass": false
     },
     {
-      "ticker": "O39.SI",
-      "name": "OCBC",
+      "ticker": "D05.SI",
+      "name": "DBS",
       "sector": "Financials",
-      "last_close": 24.63,
+      "last_close": 60.59,
       "rs": -3.5,
       "trend": "Flat",
-      "vol": 0.31,
+      "vol": 0.22,
+      "pass": false
+    },
+    {
+      "ticker": "0005.HK",
+      "name": "HSBC",
+      "sector": "Financials",
+      "last_close": 123.1,
+      "rs": -3.66,
+      "trend": "Up",
+      "vol": 1.34,
+      "pass": true
+    },
+    {
+      "ticker": "0001.HK",
+      "name": "CK Hutchison",
+      "sector": "Conglomerate",
+      "last_close": 64.0,
+      "rs": -3.75,
+      "trend": "Up",
+      "vol": 0.5,
       "pass": false
     },
     {
@@ -997,7 +1007,7 @@
       "last_close": 173.06,
       "rs": -3.85,
       "trend": "Flat",
-      "vol": 0.66,
+      "vol": 0.68,
       "pass": false
     },
     {
@@ -1007,17 +1017,7 @@
       "last_close": 342.01,
       "rs": -3.88,
       "trend": "Up",
-      "vol": 0.78,
-      "pass": false
-    },
-    {
-      "ticker": "0001.HK",
-      "name": "CK Hutchison",
-      "sector": "Conglomerate",
-      "last_close": 63.3,
-      "rs": -3.95,
-      "trend": "Up",
-      "vol": 0.38,
+      "vol": 0.79,
       "pass": false
     },
     {
@@ -1041,23 +1041,13 @@
       "pass": true
     },
     {
-      "ticker": "D05.SI",
-      "name": "DBS",
-      "sector": "Financials",
-      "last_close": 60.75,
-      "rs": -4.26,
-      "trend": "Flat",
-      "vol": 0.42,
-      "pass": false
-    },
-    {
-      "ticker": "0016.HK",
-      "name": "SHK Properties",
-      "sector": "REIT",
-      "last_close": 105.0,
-      "rs": -4.4,
-      "trend": "Flat",
-      "vol": 0.34,
+      "ticker": "0002.HK",
+      "name": "CLP Holdings",
+      "sector": "Utilities",
+      "last_close": 76.55,
+      "rs": -4.28,
+      "trend": "Down",
+      "vol": 0.32,
       "pass": false
     },
     {
@@ -1067,8 +1057,18 @@
       "last_close": 348.73,
       "rs": -4.51,
       "trend": "Up",
-      "vol": 0.8,
+      "vol": 0.82,
       "pass": false
+    },
+    {
+      "ticker": "1093.HK",
+      "name": "CSPC Pharma",
+      "sector": "Health",
+      "last_close": 8.23,
+      "rs": -4.52,
+      "trend": "Flat",
+      "vol": 1.03,
+      "pass": true
     },
     {
       "ticker": "JPM",
@@ -1087,27 +1087,17 @@
       "last_close": 299.53,
       "rs": -4.64,
       "trend": "Flat",
-      "vol": 1.33,
+      "vol": 1.36,
       "pass": true
     },
     {
-      "ticker": "0005.HK",
-      "name": "HSBC",
-      "sector": "Financials",
-      "last_close": 121.1,
-      "rs": -4.69,
-      "trend": "Down",
-      "vol": 0.71,
-      "pass": false
-    },
-    {
-      "ticker": "1299.HK",
-      "name": "AIA",
-      "sector": "Financials",
-      "last_close": 71.45,
-      "rs": -4.86,
-      "trend": "Up",
-      "vol": 0.86,
+      "ticker": "0992.HK",
+      "name": "Lenovo",
+      "sector": "Tech",
+      "last_close": 17.99,
+      "rs": -4.82,
+      "trend": "Flat",
+      "vol": 0.41,
       "pass": false
     },
     {
@@ -1118,16 +1108,6 @@
       "rs": -4.98,
       "trend": "Down",
       "vol": 0.75,
-      "pass": false
-    },
-    {
-      "ticker": "0027.HK",
-      "name": "Galaxy Entertainment",
-      "sector": "Consumer",
-      "last_close": 31.1,
-      "rs": -5.12,
-      "trend": "Down",
-      "vol": 0.48,
       "pass": false
     },
     {
@@ -1157,7 +1137,17 @@
       "last_close": 92.78,
       "rs": -5.45,
       "trend": "Down",
-      "vol": 0.69,
+      "vol": 0.78,
+      "pass": false
+    },
+    {
+      "ticker": "1299.HK",
+      "name": "AIA",
+      "sector": "Financials",
+      "last_close": 72.95,
+      "rs": -5.59,
+      "trend": "Up",
+      "vol": 0.5,
       "pass": false
     },
     {
@@ -1178,6 +1168,16 @@
       "rs": -5.74,
       "trend": "Up",
       "vol": 0.81,
+      "pass": false
+    },
+    {
+      "ticker": "1928.HK",
+      "name": "Sands China",
+      "sector": "Consumer",
+      "last_close": 9.63,
+      "rs": -5.89,
+      "trend": "Down",
+      "vol": 0.26,
       "pass": false
     },
     {
@@ -1211,16 +1211,6 @@
       "pass": false
     },
     {
-      "ticker": "0669.HK",
-      "name": "Techtronic",
-      "sector": "Industrials",
-      "last_close": 133.9,
-      "rs": -6.66,
-      "trend": "Up",
-      "vol": 0.32,
-      "pass": false
-    },
-    {
       "ticker": "JNJ",
       "name": "Johnson & Johnson",
       "sector": "Health",
@@ -1228,6 +1218,16 @@
       "rs": -6.78,
       "trend": "Down",
       "vol": 0.66,
+      "pass": false
+    },
+    {
+      "ticker": "0027.HK",
+      "name": "Galaxy Entertainment",
+      "sector": "Consumer",
+      "last_close": 30.9,
+      "rs": -6.97,
+      "trend": "Down",
+      "vol": 0.29,
       "pass": false
     },
     {
@@ -1261,13 +1261,23 @@
       "pass": false
     },
     {
+      "ticker": "0669.HK",
+      "name": "Techtronic",
+      "sector": "Industrials",
+      "last_close": 134.4,
+      "rs": -7.33,
+      "trend": "Up",
+      "vol": 0.3,
+      "pass": false
+    },
+    {
       "ticker": "ADBE",
       "name": "Adobe",
       "sector": "Tech",
       "last_close": 202.61,
       "rs": -7.48,
       "trend": "Down",
-      "vol": 0.73,
+      "vol": 0.74,
       "pass": false
     },
     {
@@ -1288,16 +1298,6 @@
       "rs": -7.79,
       "trend": "Down",
       "vol": 0.71,
-      "pass": false
-    },
-    {
-      "ticker": "1109.HK",
-      "name": "China Resources Land",
-      "sector": "REIT",
-      "last_close": 26.52,
-      "rs": -7.87,
-      "trend": "Down",
-      "vol": 0.54,
       "pass": false
     },
     {
@@ -1327,7 +1327,7 @@
       "last_close": 26.11,
       "rs": -11.47,
       "trend": "Down",
-      "vol": 1.07,
+      "vol": 1.09,
       "pass": false
     },
     {
