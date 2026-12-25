@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T06:54:23.028940+00:00",
+  "updated": "2026-12-25T07:12:21.977652+00:00",
   "source": "Yahoo Finance via GitHub Action",
   "count": 134,
   "universe_size": 136,
@@ -11,33 +11,33 @@
   },
   "rows": [
     {
-      "ticker": "AVGO",
-      "name": "Broadcom",
-      "sector": "Tech",
-      "last_close": 399.65,
-      "rs": 24.67,
-      "trend": "Up",
-      "vol": 0.51,
-      "pass": false
-    },
-    {
       "ticker": "ORCL",
       "name": "Oracle",
       "sector": "Tech",
-      "last_close": 117.82,
-      "rs": 16.93,
+      "last_close": 120.04,
+      "rs": 18.6,
+      "trend": "Flat",
+      "vol": 0.24,
+      "pass": false
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "sector": "Tech",
+      "last_close": 398.38,
+      "rs": 18.01,
       "trend": "Up",
-      "vol": 0.32,
+      "vol": 0.28,
       "pass": false
     },
     {
       "ticker": "0175.HK",
       "name": "Geely Auto",
       "sector": "Auto",
-      "last_close": 14.71,
-      "rs": 15.81,
+      "last_close": 14.73,
+      "rs": 15.97,
       "trend": "Up",
-      "vol": 0.41,
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -47,47 +47,37 @@
       "last_close": 6.45,
       "rs": 14.46,
       "trend": "Up",
-      "vol": 0.51,
+      "vol": 0.55,
       "pass": false
     },
     {
       "ticker": "2269.HK",
       "name": "Wuxi Biologics",
       "sector": "Health",
-      "last_close": 52.5,
-      "rs": 13.61,
+      "last_close": 52.6,
+      "rs": 13.83,
       "trend": "Up",
-      "vol": 0.71,
-      "pass": false
-    },
-    {
-      "ticker": "TSLA",
-      "name": "Tesla",
-      "sector": "Auto",
-      "last_close": 394.02,
-      "rs": 11.23,
-      "trend": "Up",
-      "vol": 0.59,
-      "pass": false
-    },
-    {
-      "ticker": "META",
-      "name": "Meta Platforms",
-      "sector": "Comm",
-      "last_close": 730.22,
-      "rs": 10.48,
-      "trend": "Up",
-      "vol": 0.54,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "AMD",
       "name": "AMD",
       "sector": "Tech",
-      "last_close": 487.62,
-      "rs": 9.71,
+      "last_close": 481.1,
+      "rs": 12.62,
+      "trend": "Down",
+      "vol": 0.34,
+      "pass": false
+    },
+    {
+      "ticker": "CSCO",
+      "name": "Cisco",
+      "sector": "Tech",
+      "last_close": 133.23,
+      "rs": 9.32,
       "trend": "Up",
-      "vol": 0.55,
+      "vol": 0.29,
       "pass": false
     },
     {
@@ -111,14 +101,34 @@
       "pass": false
     },
     {
-      "ticker": "CSCO",
-      "name": "Cisco",
-      "sector": "Tech",
-      "last_close": 131.09,
-      "rs": 7.07,
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "sector": "Comm",
+      "last_close": 736.89,
+      "rs": 8.03,
       "trend": "Up",
-      "vol": 1.41,
-      "pass": true
+      "vol": 0.36,
+      "pass": false
+    },
+    {
+      "ticker": "TSLA",
+      "name": "Tesla",
+      "sector": "Auto",
+      "last_close": 393.52,
+      "rs": 7.67,
+      "trend": "Up",
+      "vol": 0.4,
+      "pass": false
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Tech",
+      "last_close": 141.83,
+      "rs": 7.49,
+      "trend": "Up",
+      "vol": 0.42,
+      "pass": false
     },
     {
       "ticker": "ME8U.SI",
@@ -131,16 +141,6 @@
       "pass": false
     },
     {
-      "ticker": "T",
-      "name": "AT&T",
-      "sector": "Comm",
-      "last_close": 24.18,
-      "rs": 6.63,
-      "trend": "Up",
-      "vol": 0.58,
-      "pass": false
-    },
-    {
       "ticker": "A17U.SI",
       "name": "CapitaLand Ascendas REIT",
       "sector": "REIT",
@@ -148,16 +148,6 @@
       "rs": 6.58,
       "trend": "Up",
       "vol": 0.08,
-      "pass": false
-    },
-    {
-      "ticker": "NFLX",
-      "name": "Netflix",
-      "sector": "Comm",
-      "last_close": 64.75,
-      "rs": 6.37,
-      "trend": "Up",
-      "vol": 0.84,
       "pass": false
     },
     {
@@ -191,16 +181,6 @@
       "pass": false
     },
     {
-      "ticker": "3988.HK",
-      "name": "Bank of China",
-      "sector": "Financials",
-      "last_close": 6.12,
-      "rs": 5.78,
-      "trend": "Up",
-      "vol": 0.48,
-      "pass": false
-    },
-    {
       "ticker": "M44U.SI",
       "name": "Mapletree Logistics",
       "sector": "REIT",
@@ -217,7 +197,7 @@
       "last_close": 66.85,
       "rs": 5.66,
       "trend": "Up",
-      "vol": 0.38,
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -231,13 +211,13 @@
       "pass": false
     },
     {
-      "ticker": "1398.HK",
-      "name": "ICBC",
-      "sector": "Financials",
-      "last_close": 8.01,
-      "rs": 5.51,
+      "ticker": "CAT",
+      "name": "Caterpillar",
+      "sector": "Industrials",
+      "last_close": 588.78,
+      "rs": 5.59,
       "trend": "Up",
-      "vol": 0.48,
+      "vol": 0.25,
       "pass": false
     },
     {
@@ -251,6 +231,16 @@
       "pass": false
     },
     {
+      "ticker": "ISRG",
+      "name": "Intuitive Surgical",
+      "sector": "Health",
+      "last_close": 438.28,
+      "rs": 5.32,
+      "trend": "Up",
+      "vol": 0.32,
+      "pass": false
+    },
+    {
       "ticker": "S58.SI",
       "name": "SATS",
       "sector": "Consumer",
@@ -261,13 +251,33 @@
       "pass": false
     },
     {
+      "ticker": "1398.HK",
+      "name": "ICBC",
+      "sector": "Financials",
+      "last_close": 7.98,
+      "rs": 5.11,
+      "trend": "Up",
+      "vol": 0.0,
+      "pass": false
+    },
+    {
+      "ticker": "3988.HK",
+      "name": "Bank of China",
+      "sector": "Financials",
+      "last_close": 6.08,
+      "rs": 5.08,
+      "trend": "Up",
+      "vol": 0.0,
+      "pass": false
+    },
+    {
       "ticker": "0939.HK",
       "name": "CCB",
       "sector": "Financials",
-      "last_close": 10.45,
-      "rs": 5.09,
+      "last_close": 10.43,
+      "rs": 4.89,
       "trend": "Up",
-      "vol": 0.38,
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -281,6 +291,16 @@
       "pass": false
     },
     {
+      "ticker": "6862.HK",
+      "name": "Haidilao",
+      "sector": "Consumer",
+      "last_close": 10.57,
+      "rs": 4.85,
+      "trend": "Up",
+      "vol": 0.0,
+      "pass": false
+    },
+    {
       "ticker": "C09.SI",
       "name": "City Developments",
       "sector": "REIT",
@@ -288,16 +308,6 @@
       "rs": 4.81,
       "trend": "Up",
       "vol": 0.23,
-      "pass": false
-    },
-    {
-      "ticker": "6862.HK",
-      "name": "Haidilao",
-      "sector": "Consumer",
-      "last_close": 10.56,
-      "rs": 4.75,
-      "trend": "Up",
-      "vol": 0.24,
       "pass": false
     },
     {
@@ -324,20 +334,20 @@
       "ticker": "AMZN",
       "name": "Amazon",
       "sector": "Consumer",
-      "last_close": 273.24,
-      "rs": 4.43,
+      "last_close": 274.21,
+      "rs": 4.28,
       "trend": "Up",
-      "vol": 0.53,
+      "vol": 0.33,
       "pass": false
     },
     {
-      "ticker": "NVDA",
-      "name": "NVIDIA",
-      "sector": "Tech",
-      "last_close": 140.81,
-      "rs": 4.36,
+      "ticker": "3690.HK",
+      "name": "Meituan",
+      "sector": "Consumer",
+      "last_close": 71.4,
+      "rs": 4.17,
       "trend": "Up",
-      "vol": 0.7,
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -351,26 +361,6 @@
       "pass": false
     },
     {
-      "ticker": "3690.HK",
-      "name": "Meituan",
-      "sector": "Consumer",
-      "last_close": 71.35,
-      "rs": 4.1,
-      "trend": "Up",
-      "vol": 0.32,
-      "pass": false
-    },
-    {
-      "ticker": "ISRG",
-      "name": "Intuitive Surgical",
-      "sector": "Health",
-      "last_close": 436.0,
-      "rs": 4.01,
-      "trend": "Up",
-      "vol": 0.91,
-      "pass": false
-    },
-    {
       "ticker": "BS6.SI",
       "name": "Yangzijiang",
       "sector": "Industrials",
@@ -381,13 +371,13 @@
       "pass": false
     },
     {
-      "ticker": "AMT",
-      "name": "American Tower",
-      "sector": "REIT",
-      "last_close": 201.18,
-      "rs": 3.86,
+      "ticker": "NFLX",
+      "name": "Netflix",
+      "sector": "Comm",
+      "last_close": 65.59,
+      "rs": 3.88,
       "trend": "Up",
-      "vol": 0.7,
+      "vol": 0.45,
       "pass": false
     },
     {
@@ -401,16 +391,6 @@
       "pass": false
     },
     {
-      "ticker": "VZ",
-      "name": "Verizon",
-      "sector": "Comm",
-      "last_close": 50.86,
-      "rs": 3.42,
-      "trend": "Up",
-      "vol": 0.55,
-      "pass": false
-    },
-    {
       "ticker": "CC3.SI",
       "name": "StarHub",
       "sector": "Comm",
@@ -418,6 +398,36 @@
       "rs": 3.41,
       "trend": "Down",
       "vol": 0.15,
+      "pass": false
+    },
+    {
+      "ticker": "TXN",
+      "name": "Texas Instruments",
+      "sector": "Tech",
+      "last_close": 293.69,
+      "rs": 3.4,
+      "trend": "Up",
+      "vol": 0.26,
+      "pass": false
+    },
+    {
+      "ticker": "T",
+      "name": "AT&T",
+      "sector": "Comm",
+      "last_close": 24.44,
+      "rs": 3.31,
+      "trend": "Up",
+      "vol": 0.28,
+      "pass": false
+    },
+    {
+      "ticker": "AMT",
+      "name": "American Tower",
+      "sector": "REIT",
+      "last_close": 204.29,
+      "rs": 3.2,
+      "trend": "Up",
+      "vol": 0.22,
       "pass": false
     },
     {
@@ -431,13 +441,13 @@
       "pass": false
     },
     {
-      "ticker": "1810.HK",
-      "name": "Xiaomi",
+      "ticker": "QCOM",
+      "name": "Qualcomm",
       "sector": "Tech",
-      "last_close": 25.28,
-      "rs": 2.9,
-      "trend": "Up",
-      "vol": 0.46,
+      "last_close": 164.86,
+      "rs": 3.03,
+      "trend": "Down",
+      "vol": 0.31,
       "pass": false
     },
     {
@@ -461,6 +471,26 @@
       "pass": false
     },
     {
+      "ticker": "1810.HK",
+      "name": "Xiaomi",
+      "sector": "Tech",
+      "last_close": 25.22,
+      "rs": 2.65,
+      "trend": "Up",
+      "vol": 0.0,
+      "pass": false
+    },
+    {
+      "ticker": "TMO",
+      "name": "Thermo Fisher",
+      "sector": "Health",
+      "last_close": 728.27,
+      "rs": 2.62,
+      "trend": "Up",
+      "vol": 0.29,
+      "pass": false
+    },
+    {
       "ticker": "C6L.SI",
       "name": "Singapore Airlines",
       "sector": "Consumer",
@@ -468,6 +498,26 @@
       "rs": 2.59,
       "trend": "Down",
       "vol": 0.18,
+      "pass": false
+    },
+    {
+      "ticker": "DHR",
+      "name": "Danaher",
+      "sector": "Health",
+      "last_close": 239.49,
+      "rs": 2.35,
+      "trend": "Up",
+      "vol": 0.3,
+      "pass": false
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet",
+      "sector": "Comm",
+      "last_close": 292.91,
+      "rs": 2.24,
+      "trend": "Up",
+      "vol": 0.37,
       "pass": false
     },
     {
@@ -481,83 +531,73 @@
       "pass": false
     },
     {
+      "ticker": "GE",
+      "name": "GE Aerospace",
+      "sector": "Industrials",
+      "last_close": 360.12,
+      "rs": 2.04,
+      "trend": "Up",
+      "vol": 0.36,
+      "pass": false
+    },
+    {
       "ticker": "1211.HK",
       "name": "BYD",
       "sector": "Auto",
-      "last_close": 57.05,
-      "rs": 2.04,
+      "last_close": 57.0,
+      "rs": 1.95,
       "trend": "Up",
-      "vol": 0.21,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "0992.HK",
       "name": "Lenovo",
       "sector": "Tech",
-      "last_close": 18.93,
-      "rs": 1.83,
+      "last_close": 18.92,
+      "rs": 1.78,
       "trend": "Up",
-      "vol": 0.34,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "PLD",
-      "name": "Prologis",
-      "sector": "REIT",
-      "last_close": 131.7,
-      "rs": 1.8,
-      "trend": "Up",
-      "vol": 0.62,
-      "pass": false
-    },
-    {
-      "ticker": "TMO",
-      "name": "Thermo Fisher",
-      "sector": "Health",
-      "last_close": 719.78,
-      "rs": 1.7,
-      "trend": "Up",
-      "vol": 0.54,
-      "pass": false
-    },
-    {
-      "ticker": "TXN",
-      "name": "Texas Instruments",
+      "ticker": "INTC",
+      "name": "Intel",
       "sector": "Tech",
-      "last_close": 293.7,
-      "rs": 1.57,
-      "trend": "Up",
-      "vol": 0.48,
+      "last_close": 57.07,
+      "rs": 1.66,
+      "trend": "Down",
+      "vol": 0.41,
       "pass": false
     },
     {
       "ticker": "0700.HK",
       "name": "Tencent",
       "sector": "Comm",
-      "last_close": 359.0,
-      "rs": 1.53,
+      "last_close": 358.8,
+      "rs": 1.47,
       "trend": "Up",
-      "vol": 0.47,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "GE",
-      "name": "GE Aerospace",
-      "sector": "Industrials",
-      "last_close": 356.07,
-      "rs": 1.22,
+      "ticker": "VZ",
+      "name": "Verizon",
+      "sector": "Comm",
+      "last_close": 51.29,
+      "rs": 1.38,
       "trend": "Up",
-      "vol": 0.63,
+      "vol": 0.36,
       "pass": false
     },
     {
-      "ticker": "DHR",
-      "name": "Danaher",
-      "sector": "Health",
-      "last_close": 236.64,
-      "rs": 0.94,
+      "ticker": "PLD",
+      "name": "Prologis",
+      "sector": "REIT",
+      "last_close": 133.04,
+      "rs": 1.37,
       "trend": "Up",
-      "vol": 0.66,
+      "vol": 0.23,
       "pass": false
     },
     {
@@ -571,46 +611,6 @@
       "pass": false
     },
     {
-      "ticker": "GOOGL",
-      "name": "Alphabet",
-      "sector": "Comm",
-      "last_close": 289.42,
-      "rs": 0.78,
-      "trend": "Up",
-      "vol": 0.54,
-      "pass": false
-    },
-    {
-      "ticker": "BRK-B",
-      "name": "Berkshire Hathaway",
-      "sector": "Financials",
-      "last_close": 585.42,
-      "rs": 0.78,
-      "trend": "Up",
-      "vol": 0.59,
-      "pass": false
-    },
-    {
-      "ticker": "PEP",
-      "name": "PepsiCo",
-      "sector": "Consumer",
-      "last_close": 139.7,
-      "rs": 0.72,
-      "trend": "Up",
-      "vol": 0.52,
-      "pass": false
-    },
-    {
-      "ticker": "9618.HK",
-      "name": "JD.com",
-      "sector": "Consumer",
-      "last_close": 107.2,
-      "rs": 0.49,
-      "trend": "Up",
-      "vol": 0.52,
-      "pass": false
-    },
-    {
       "ticker": "Y92.SI",
       "name": "Thai Beverage",
       "sector": "Consumer",
@@ -621,73 +621,53 @@
       "pass": false
     },
     {
-      "ticker": "SCHW",
-      "name": "Charles Schwab",
-      "sector": "Financials",
-      "last_close": 95.33,
+      "ticker": "9618.HK",
+      "name": "JD.com",
+      "sector": "Consumer",
+      "last_close": 107.1,
       "rs": 0.4,
       "trend": "Up",
-      "vol": 0.64,
-      "pass": false
-    },
-    {
-      "ticker": "CAT",
-      "name": "Caterpillar",
-      "sector": "Industrials",
-      "last_close": 586.4,
-      "rs": 0.35,
-      "trend": "Up",
-      "vol": 0.59,
-      "pass": false
-    },
-    {
-      "ticker": "QCOM",
-      "name": "Qualcomm",
-      "sector": "Tech",
-      "last_close": 164.19,
-      "rs": 0.34,
-      "trend": "Up",
-      "vol": 0.55,
-      "pass": false
-    },
-    {
-      "ticker": "RTX",
-      "name": "RTX",
-      "sector": "Industrials",
-      "last_close": 209.39,
-      "rs": 0.18,
-      "trend": "Up",
-      "vol": 0.67,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "0883.HK",
       "name": "CNOOC",
       "sector": "Energy",
-      "last_close": 21.78,
-      "rs": 0.18,
+      "last_close": 21.82,
+      "rs": 0.37,
       "trend": "Up",
-      "vol": 0.45,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "ABT",
-      "name": "Abbott",
-      "sector": "Health",
-      "last_close": 106.77,
-      "rs": -0.05,
+      "ticker": "PEP",
+      "name": "PepsiCo",
+      "sector": "Consumer",
+      "last_close": 141.93,
+      "rs": 0.33,
       "trend": "Up",
-      "vol": 0.55,
+      "vol": 0.34,
+      "pass": false
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "sector": "Tech",
+      "last_close": 466.63,
+      "rs": 0.21,
+      "trend": "Up",
+      "vol": 0.26,
       "pass": false
     },
     {
       "ticker": "2313.HK",
       "name": "Shenzhou Intl",
       "sector": "Consumer",
-      "last_close": 43.66,
-      "rs": -0.11,
+      "last_close": 43.7,
+      "rs": -0.01,
       "trend": "Up",
-      "vol": 0.18,
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -695,59 +675,49 @@
       "name": "HK & China Gas",
       "sector": "Utilities",
       "last_close": 7.22,
-      "rs": -0.31,
+      "rs": -0.24,
       "trend": "Up",
-      "vol": 0.22,
-      "pass": false
-    },
-    {
-      "ticker": "DIS",
-      "name": "Disney",
-      "sector": "Comm",
-      "last_close": 134.94,
-      "rs": -0.33,
-      "trend": "Up",
-      "vol": 0.82,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "BAC",
       "name": "Bank of America",
       "sector": "Financials",
-      "last_close": 46.89,
-      "rs": -0.69,
+      "last_close": 47.45,
+      "rs": -0.75,
       "trend": "Up",
-      "vol": 0.42,
+      "vol": 0.3,
       "pass": false
     },
     {
-      "ticker": "MCD",
-      "name": "McDonald's",
-      "sector": "Consumer",
-      "last_close": 284.84,
-      "rs": -0.76,
+      "ticker": "ABT",
+      "name": "Abbott",
+      "sector": "Health",
+      "last_close": 108.03,
+      "rs": -0.75,
       "trend": "Up",
-      "vol": 0.54,
+      "vol": 0.28,
       "pass": false
     },
     {
-      "ticker": "INTC",
-      "name": "Intel",
-      "sector": "Tech",
-      "last_close": 58.0,
-      "rs": -0.88,
+      "ticker": "BLK",
+      "name": "BlackRock",
+      "sector": "Financials",
+      "last_close": 1142.03,
+      "rs": -0.78,
       "trend": "Up",
-      "vol": 0.64,
+      "vol": 0.26,
       "pass": false
     },
     {
-      "ticker": "MSFT",
-      "name": "Microsoft",
-      "sector": "Tech",
-      "last_close": 460.21,
-      "rs": -1.15,
+      "ticker": "BRK-B",
+      "name": "Berkshire Hathaway",
+      "sector": "Financials",
+      "last_close": 587.84,
+      "rs": -1.14,
       "trend": "Up",
-      "vol": 0.44,
+      "vol": 0.23,
       "pass": false
     },
     {
@@ -761,23 +731,53 @@
       "pass": false
     },
     {
+      "ticker": "CMCSA",
+      "name": "Comcast",
+      "sector": "Comm",
+      "last_close": 27.36,
+      "rs": -1.34,
+      "trend": "Up",
+      "vol": 0.31,
+      "pass": false
+    },
+    {
       "ticker": "2388.HK",
       "name": "BOC Hong Kong",
       "sector": "Financials",
       "last_close": 44.82,
       "rs": -1.35,
       "trend": "Up",
-      "vol": 0.29,
+      "vol": 0.0,
+      "pass": false
+    },
+    {
+      "ticker": "WFC",
+      "name": "Wells Fargo",
+      "sector": "Financials",
+      "last_close": 79.84,
+      "rs": -1.51,
+      "trend": "Up",
+      "vol": 0.25,
+      "pass": false
+    },
+    {
+      "ticker": "1109.HK",
+      "name": "China Resources Land",
+      "sector": "REIT",
+      "last_close": 26.9,
+      "rs": -1.51,
+      "trend": "Up",
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "V",
       "name": "Visa",
       "sector": "Financials",
-      "last_close": 440.76,
-      "rs": -1.42,
+      "last_close": 447.41,
+      "rs": -1.53,
       "trend": "Up",
-      "vol": 0.57,
+      "vol": 0.31,
       "pass": false
     },
     {
@@ -791,103 +791,73 @@
       "pass": false
     },
     {
-      "ticker": "1109.HK",
-      "name": "China Resources Land",
-      "sector": "REIT",
-      "last_close": 26.88,
-      "rs": -1.59,
-      "trend": "Up",
-      "vol": 0.26,
-      "pass": false
-    },
-    {
-      "ticker": "WFC",
-      "name": "Wells Fargo",
+      "ticker": "MS",
+      "name": "Morgan Stanley",
       "sector": "Financials",
-      "last_close": 79.41,
-      "rs": -1.61,
+      "last_close": 168.66,
+      "rs": -1.58,
       "trend": "Up",
-      "vol": 0.9,
-      "pass": false
-    },
-    {
-      "ticker": "GS",
-      "name": "Goldman Sachs",
-      "sector": "Financials",
-      "last_close": 815.61,
-      "rs": -1.73,
-      "trend": "Up",
-      "vol": 0.48,
+      "vol": 0.22,
       "pass": false
     },
     {
       "ticker": "2318.HK",
       "name": "Ping An",
       "sector": "Financials",
-      "last_close": 51.2,
-      "rs": -1.8,
+      "last_close": 51.25,
+      "rs": -1.7,
       "trend": "Up",
-      "vol": 0.46,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "CMCSA",
-      "name": "Comcast",
-      "sector": "Comm",
-      "last_close": 27.1,
-      "rs": -1.92,
-      "trend": "Up",
-      "vol": 0.61,
-      "pass": false
-    },
-    {
-      "ticker": "ABBV",
-      "name": "AbbVie",
-      "sector": "Health",
-      "last_close": 290.74,
-      "rs": -1.93,
-      "trend": "Up",
-      "vol": 0.59,
-      "pass": false
-    },
-    {
-      "ticker": "MS",
-      "name": "Morgan Stanley",
+      "ticker": "GS",
+      "name": "Goldman Sachs",
       "sector": "Financials",
-      "last_close": 167.72,
-      "rs": -2.09,
+      "last_close": 819.19,
+      "rs": -1.84,
       "trend": "Up",
-      "vol": 0.49,
+      "vol": 0.23,
       "pass": false
     },
     {
       "ticker": "MA",
       "name": "Mastercard",
       "sector": "Financials",
-      "last_close": 673.37,
-      "rs": -2.15,
+      "last_close": 685.49,
+      "rs": -2.12,
       "trend": "Up",
-      "vol": 0.47,
+      "vol": 0.32,
       "pass": false
     },
     {
-      "ticker": "0688.HK",
-      "name": "China Overseas",
-      "sector": "REIT",
-      "last_close": 10.93,
-      "rs": -2.3,
+      "ticker": "SCHW",
+      "name": "Charles Schwab",
+      "sector": "Financials",
+      "last_close": 95.54,
+      "rs": -2.12,
       "trend": "Up",
-      "vol": 0.27,
+      "vol": 0.23,
       "pass": false
     },
     {
-      "ticker": "BA",
-      "name": "Boeing",
+      "ticker": "RTX",
+      "name": "RTX",
       "sector": "Industrials",
-      "last_close": 161.19,
-      "rs": -2.4,
+      "last_close": 211.38,
+      "rs": -2.2,
       "trend": "Up",
-      "vol": 0.58,
+      "vol": 0.42,
+      "pass": false
+    },
+    {
+      "ticker": "HON",
+      "name": "Honeywell",
+      "sector": "Industrials",
+      "last_close": 234.48,
+      "rs": -2.23,
+      "trend": "Up",
+      "vol": 0.29,
       "pass": false
     },
     {
@@ -897,27 +867,37 @@
       "last_close": 62.05,
       "rs": -2.41,
       "trend": "Up",
-      "vol": 0.26,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "PG",
-      "name": "Procter & Gamble",
-      "sector": "Consumer",
-      "last_close": 175.13,
-      "rs": -2.45,
+      "ticker": "0688.HK",
+      "name": "China Overseas",
+      "sector": "REIT",
+      "last_close": 10.91,
+      "rs": -2.48,
       "trend": "Up",
-      "vol": 0.72,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "BLK",
-      "name": "BlackRock",
+      "ticker": "C",
+      "name": "Citigroup",
       "sector": "Financials",
-      "last_close": 1129.72,
-      "rs": -2.52,
+      "last_close": 112.22,
+      "rs": -2.49,
       "trend": "Up",
-      "vol": 0.44,
+      "vol": 0.32,
+      "pass": false
+    },
+    {
+      "ticker": "DIS",
+      "name": "Disney",
+      "sector": "Comm",
+      "last_close": 136.27,
+      "rs": -2.54,
+      "trend": "Up",
+      "vol": 0.26,
       "pass": false
     },
     {
@@ -927,47 +907,37 @@
       "last_close": 358.4,
       "rs": -2.59,
       "trend": "Up",
-      "vol": 0.19,
-      "pass": false
-    },
-    {
-      "ticker": "C",
-      "name": "Citigroup",
-      "sector": "Financials",
-      "last_close": 111.48,
-      "rs": -2.61,
-      "trend": "Up",
-      "vol": 0.49,
-      "pass": false
-    },
-    {
-      "ticker": "1299.HK",
-      "name": "AIA",
-      "sector": "Financials",
-      "last_close": 73.2,
-      "rs": -2.76,
-      "trend": "Up",
-      "vol": 0.27,
-      "pass": false
-    },
-    {
-      "ticker": "SO",
-      "name": "Southern Co",
-      "sector": "Utilities",
-      "last_close": 93.43,
-      "rs": -2.83,
-      "trend": "Up",
-      "vol": 0.44,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "JPM",
       "name": "JPMorgan",
       "sector": "Financials",
-      "last_close": 308.99,
-      "rs": -2.84,
+      "last_close": 311.5,
+      "rs": -2.71,
       "trend": "Up",
-      "vol": 0.83,
+      "vol": 0.25,
+      "pass": false
+    },
+    {
+      "ticker": "BA",
+      "name": "Boeing",
+      "sector": "Industrials",
+      "last_close": 162.22,
+      "rs": -2.81,
+      "trend": "Up",
+      "vol": 0.37,
+      "pass": false
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe",
+      "sector": "Tech",
+      "last_close": 209.3,
+      "rs": -2.87,
+      "trend": "Up",
+      "vol": 0.38,
       "pass": false
     },
     {
@@ -981,53 +951,23 @@
       "pass": false
     },
     {
-      "ticker": "IBM",
-      "name": "IBM",
-      "sector": "Tech",
-      "last_close": 280.08,
+      "ticker": "1299.HK",
+      "name": "AIA",
+      "sector": "Financials",
+      "last_close": 73.1,
       "rs": -2.9,
       "trend": "Up",
-      "vol": 0.4,
-      "pass": false
-    },
-    {
-      "ticker": "SPGI",
-      "name": "S&P Global",
-      "sector": "Financials",
-      "last_close": 468.76,
-      "rs": -2.97,
-      "trend": "Up",
-      "vol": 0.47,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "9988.HK",
       "name": "Alibaba",
       "sector": "Consumer",
-      "last_close": 83.75,
-      "rs": -3.03,
+      "last_close": 83.65,
+      "rs": -3.15,
       "trend": "Up",
-      "vol": 0.3,
-      "pass": false
-    },
-    {
-      "ticker": "UNP",
-      "name": "Union Pacific",
-      "sector": "Industrials",
-      "last_close": 288.9,
-      "rs": -3.07,
-      "trend": "Up",
-      "vol": 0.98,
-      "pass": false
-    },
-    {
-      "ticker": "ADBE",
-      "name": "Adobe",
-      "sector": "Tech",
-      "last_close": 205.06,
-      "rs": -3.12,
-      "trend": "Up",
-      "vol": 0.55,
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -1037,6 +977,36 @@
       "last_close": 106.4,
       "rs": -3.24,
       "trend": "Up",
+      "vol": 0.0,
+      "pass": false
+    },
+    {
+      "ticker": "IBM",
+      "name": "IBM",
+      "sector": "Tech",
+      "last_close": 284.53,
+      "rs": -3.25,
+      "trend": "Up",
+      "vol": 0.24,
+      "pass": false
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P Global",
+      "sector": "Financials",
+      "last_close": 470.15,
+      "rs": -3.38,
+      "trend": "Up",
+      "vol": 0.2,
+      "pass": false
+    },
+    {
+      "ticker": "UNP",
+      "name": "Union Pacific",
+      "sector": "Industrials",
+      "last_close": 290.1,
+      "rs": -3.51,
+      "trend": "Up",
       "vol": 0.28,
       "pass": false
     },
@@ -1044,80 +1014,60 @@
       "ticker": "NEE",
       "name": "NextEra Energy",
       "sector": "Utilities",
-      "last_close": 83.53,
-      "rs": -3.28,
+      "last_close": 83.95,
+      "rs": -3.61,
       "trend": "Up",
-      "vol": 0.49,
+      "vol": 0.29,
       "pass": false
     },
     {
       "ticker": "1093.HK",
       "name": "CSPC Pharma",
       "sector": "Health",
-      "last_close": 8.36,
-      "rs": -3.32,
+      "last_close": 8.34,
+      "rs": -3.62,
       "trend": "Up",
-      "vol": 0.91,
-      "pass": false
-    },
-    {
-      "ticker": "HON",
-      "name": "Honeywell",
-      "sector": "Industrials",
-      "last_close": 231.82,
-      "rs": -3.36,
-      "trend": "Up",
-      "vol": 0.57,
-      "pass": false
-    },
-    {
-      "ticker": "CVX",
-      "name": "Chevron",
-      "sector": "Energy",
-      "last_close": 208.5,
-      "rs": -3.48,
-      "trend": "Up",
-      "vol": 0.56,
-      "pass": false
-    },
-    {
-      "ticker": "PM",
-      "name": "Philip Morris",
-      "sector": "Consumer",
-      "last_close": 183.87,
-      "rs": -3.58,
-      "trend": "Up",
-      "vol": 0.49,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "2020.HK",
       "name": "ANTA Sports",
       "sector": "Consumer",
-      "last_close": 79.8,
-      "rs": -3.78,
+      "last_close": 79.75,
+      "rs": -3.84,
       "trend": "Up",
-      "vol": 0.52,
+      "vol": 0.0,
+      "pass": false
+    },
+    {
+      "ticker": "PG",
+      "name": "Procter & Gamble",
+      "sector": "Consumer",
+      "last_close": 176.49,
+      "rs": -3.87,
+      "trend": "Up",
+      "vol": 0.23,
       "pass": false
     },
     {
       "ticker": "0001.HK",
       "name": "CK Hutchison",
       "sector": "Conglomerate",
-      "last_close": 64.2,
-      "rs": -3.87,
+      "last_close": 64.15,
+      "rs": -3.95,
       "trend": "Up",
-      "vol": 0.33,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "WMT",
-      "name": "Walmart",
-      "sector": "Consumer",
-      "last_close": 123.35,
-      "rs": -3.93,
+      "ticker": "AXP",
+      "name": "American Express",
+      "sector": "Financials",
+      "last_close": 306.66,
+      "rs": -3.97,
       "trend": "Up",
-      "vol": 0.84,
+      "vol": 0.37,
       "pass": false
     },
     {
@@ -1131,64 +1081,44 @@
       "pass": false
     },
     {
-      "ticker": "XOM",
-      "name": "Exxon Mobil",
-      "sector": "Energy",
-      "last_close": 159.18,
-      "rs": -4.19,
+      "ticker": "PM",
+      "name": "Philip Morris",
+      "sector": "Consumer",
+      "last_close": 184.37,
+      "rs": -4.1,
       "trend": "Up",
-      "vol": 0.59,
+      "vol": 0.26,
       "pass": false
     },
     {
-      "ticker": "KO",
-      "name": "Coca-Cola",
+      "ticker": "MCD",
+      "name": "McDonald's",
       "sector": "Consumer",
-      "last_close": 93.59,
-      "rs": -4.25,
+      "last_close": 287.03,
+      "rs": -4.15,
+      "trend": "Up",
+      "vol": 0.31,
+      "pass": false
+    },
+    {
+      "ticker": "UNH",
+      "name": "UnitedHealth",
+      "sector": "Health",
+      "last_close": 350.35,
+      "rs": -4.2,
       "trend": "Flat",
-      "vol": 0.5,
+      "vol": 0.33,
       "pass": false
     },
     {
       "ticker": "AAPL",
       "name": "Apple",
       "sector": "Tech",
-      "last_close": 342.43,
-      "rs": -4.45,
+      "last_close": 345.67,
+      "rs": -4.21,
       "trend": "Up",
-      "vol": 0.53,
+      "vol": 0.29,
       "pass": false
-    },
-    {
-      "ticker": "MRK",
-      "name": "Merck",
-      "sector": "Health",
-      "last_close": 137.88,
-      "rs": -4.5,
-      "trend": "Up",
-      "vol": 0.76,
-      "pass": false
-    },
-    {
-      "ticker": "LIN",
-      "name": "Linde",
-      "sector": "Materials",
-      "last_close": 504.7,
-      "rs": -4.59,
-      "trend": "Up",
-      "vol": 0.48,
-      "pass": false
-    },
-    {
-      "ticker": "AXP",
-      "name": "American Express",
-      "sector": "Financials",
-      "last_close": 302.54,
-      "rs": -4.6,
-      "trend": "Up",
-      "vol": 1.04,
-      "pass": true
     },
     {
       "ticker": "0002.HK",
@@ -1197,47 +1127,97 @@
       "last_close": 76.7,
       "rs": -4.62,
       "trend": "Up",
-      "vol": 0.35,
+      "vol": 0.0,
       "pass": false
     },
     {
       "ticker": "0005.HK",
       "name": "HSBC",
       "sector": "Financials",
-      "last_close": 123.4,
-      "rs": -4.74,
+      "last_close": 123.5,
+      "rs": -4.66,
       "trend": "Up",
-      "vol": 0.77,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "COST",
-      "name": "Costco",
-      "sector": "Consumer",
-      "last_close": 1046.57,
-      "rs": -4.87,
+      "ticker": "SO",
+      "name": "Southern Co",
+      "sector": "Utilities",
+      "last_close": 94.38,
+      "rs": -4.98,
       "trend": "Up",
-      "vol": 0.52,
+      "vol": 0.26,
       "pass": false
     },
     {
-      "ticker": "UNH",
-      "name": "UnitedHealth",
-      "sector": "Health",
-      "last_close": 346.31,
-      "rs": -5.38,
+      "ticker": "NOW",
+      "name": "ServiceNow",
+      "sector": "Tech",
+      "last_close": 80.26,
+      "rs": -5.07,
       "trend": "Up",
-      "vol": 0.54,
+      "vol": 0.35,
       "pass": false
     },
     {
       "ticker": "JNJ",
       "name": "Johnson & Johnson",
       "sector": "Health",
-      "last_close": 256.17,
-      "rs": -5.56,
+      "last_close": 257.76,
+      "rs": -5.23,
       "trend": "Up",
-      "vol": 0.57,
+      "vol": 0.19,
+      "pass": false
+    },
+    {
+      "ticker": "AMAT",
+      "name": "Applied Materials",
+      "sector": "Tech",
+      "last_close": 297.52,
+      "rs": -5.25,
+      "trend": "Down",
+      "vol": 0.32,
+      "pass": false
+    },
+    {
+      "ticker": "WMT",
+      "name": "Walmart",
+      "sector": "Consumer",
+      "last_close": 124.71,
+      "rs": -5.38,
+      "trend": "Up",
+      "vol": 0.6,
+      "pass": false
+    },
+    {
+      "ticker": "LIN",
+      "name": "Linde",
+      "sector": "Materials",
+      "last_close": 508.25,
+      "rs": -5.4,
+      "trend": "Up",
+      "vol": 0.27,
+      "pass": false
+    },
+    {
+      "ticker": "ABBV",
+      "name": "AbbVie",
+      "sector": "Health",
+      "last_close": 292.62,
+      "rs": -5.6,
+      "trend": "Up",
+      "vol": 0.21,
+      "pass": false
+    },
+    {
+      "ticker": "CVX",
+      "name": "Chevron",
+      "sector": "Energy",
+      "last_close": 209.73,
+      "rs": -5.62,
+      "trend": "Up",
+      "vol": 0.26,
       "pass": false
     },
     {
@@ -1247,47 +1227,77 @@
       "last_close": 136.8,
       "rs": -5.82,
       "trend": "Up",
-      "vol": 0.29,
+      "vol": 0.0,
       "pass": false
     },
     {
-      "ticker": "HD",
-      "name": "Home Depot",
-      "sector": "Consumer",
-      "last_close": 331.41,
-      "rs": -7.14,
+      "ticker": "MRK",
+      "name": "Merck",
+      "sector": "Health",
+      "last_close": 138.86,
+      "rs": -5.9,
       "trend": "Up",
-      "vol": 0.51,
+      "vol": 0.3,
+      "pass": false
+    },
+    {
+      "ticker": "XOM",
+      "name": "Exxon Mobil",
+      "sector": "Energy",
+      "last_close": 160.16,
+      "rs": -5.98,
+      "trend": "Up",
+      "vol": 0.33,
+      "pass": false
+    },
+    {
+      "ticker": "KO",
+      "name": "Coca-Cola",
+      "sector": "Consumer",
+      "last_close": 94.07,
+      "rs": -6.62,
+      "trend": "Up",
+      "vol": 0.36,
+      "pass": false
+    },
+    {
+      "ticker": "COST",
+      "name": "Costco",
+      "sector": "Consumer",
+      "last_close": 1051.81,
+      "rs": -6.82,
+      "trend": "Up",
+      "vol": 0.32,
       "pass": false
     },
     {
       "ticker": "LLY",
       "name": "Eli Lilly",
       "sector": "Health",
-      "last_close": 1329.23,
-      "rs": -7.23,
-      "trend": "Flat",
-      "vol": 0.57,
-      "pass": false
-    },
-    {
-      "ticker": "1928.HK",
-      "name": "Sands China",
-      "sector": "Consumer",
-      "last_close": 9.62,
-      "rs": -7.73,
-      "trend": "Flat",
-      "vol": 0.38,
+      "last_close": 1349.81,
+      "rs": -6.93,
+      "trend": "Up",
+      "vol": 0.3,
       "pass": false
     },
     {
       "ticker": "NKE",
       "name": "Nike",
       "sector": "Consumer",
-      "last_close": 33.01,
-      "rs": -8.01,
+      "last_close": 33.29,
+      "rs": -7.8,
       "trend": "Down",
-      "vol": 0.63,
+      "vol": 0.33,
+      "pass": false
+    },
+    {
+      "ticker": "1928.HK",
+      "name": "Sands China",
+      "sector": "Consumer",
+      "last_close": 9.59,
+      "rs": -8.02,
+      "trend": "Flat",
+      "vol": 0.0,
       "pass": false
     },
     {
@@ -1297,57 +1307,47 @@
       "last_close": 30.94,
       "rs": -8.36,
       "trend": "Up",
-      "vol": 0.34,
+      "vol": 0.0,
+      "pass": false
+    },
+    {
+      "ticker": "HD",
+      "name": "Home Depot",
+      "sector": "Consumer",
+      "last_close": 332.4,
+      "rs": -9.15,
+      "trend": "Up",
+      "vol": 0.24,
       "pass": false
     },
     {
       "ticker": "PFE",
       "name": "Pfizer",
       "sector": "Health",
-      "last_close": 26.45,
-      "rs": -8.43,
+      "last_close": 26.71,
+      "rs": -10.23,
       "trend": "Up",
-      "vol": 0.91,
-      "pass": false
-    },
-    {
-      "ticker": "NOW",
-      "name": "ServiceNow",
-      "sector": "Tech",
-      "last_close": 78.08,
-      "rs": -8.68,
-      "trend": "Up",
-      "vol": 0.64,
-      "pass": false
-    },
-    {
-      "ticker": "AMAT",
-      "name": "Applied Materials",
-      "sector": "Tech",
-      "last_close": 302.12,
-      "rs": -8.98,
-      "trend": "Down",
-      "vol": 0.7,
+      "vol": 0.31,
       "pass": false
     },
     {
       "ticker": "ACN",
       "name": "Accenture",
       "sector": "Tech",
-      "last_close": 223.89,
-      "rs": -9.79,
+      "last_close": 225.76,
+      "rs": -11.41,
       "trend": "Up",
-      "vol": 0.53,
+      "vol": 0.2,
       "pass": false
     },
     {
       "ticker": "CRM",
       "name": "Salesforce",
       "sector": "Tech",
-      "last_close": 153.8,
-      "rs": -13.66,
+      "last_close": 156.67,
+      "rs": -12.98,
       "trend": "Down",
-      "vol": 0.66,
+      "vol": 0.39,
       "pass": false
     }
   ]
